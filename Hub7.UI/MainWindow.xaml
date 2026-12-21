@@ -39,6 +39,10 @@
           <TextBlock FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"
                      Text="Центр приложений и режимов"/>
         </StackPanel>
+        <CheckBox DockPanel.Dock="Left" Margin="8,0" VerticalAlignment="Center"
+                  Content="Запускать с Windows" x:Name="AutostartCheckBox"
+                  shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                  Checked="AutostartChanged" Unchecked="AutostartChanged"/>
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right"
                     shell:WindowChrome.IsHitTestVisibleInChrome="True">
           <Button x:Name="VpnStatusButton" Height="38" Padding="10,0"

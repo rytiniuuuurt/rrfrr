@@ -21,7 +21,21 @@ namespace Hub7.UI
         public MainWindow()
         {
             InitializeComponent();
+            AutostartService autostart = new AutostartService();
+            AutostartCheckBox.IsChecked = autostart.IsEnabled;
             Loaded += MainWindowLoaded;
+        }
+
+        private void AutostartChanged(object sender, RoutedEventArgs e)
+        {
+            MainViewModel viewModel = DataContext as MainViewModel;
+            if (viewModel == null)
+            {
+                return;
+            }
+            bool enabled = AutostartCheckBox.IsChecked == true;
+            new AutostartService().SetEnabled(enabled);
+            viewModel.Config.Settings.StartWithWindows = enabled;
         }
 
         protected override void OnClosing(CancelEventArgs e)

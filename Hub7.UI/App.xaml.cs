@@ -23,6 +23,7 @@ namespace Hub7.UI
         private SearchService searchService;
         private Mutex instanceMutex;
         private FileLogger logger;
+        private bool notificationsPaused;
 
         [DllImport("user32.dll")]
         private static extern bool RegisterHotKey(IntPtr hWnd, int id, uint fsModifiers, uint vk);
@@ -79,6 +80,7 @@ namespace Hub7.UI
                 ContextMenu = new ContextMenu(new[]
                 {
                     new MenuItem("Открыть", OnOpen),
+                    new MenuItem("Поиск", OnOpenSearch),
                     new MenuItem("История буфера", OnOpenClipboard),
                     new MenuItem("Музыка", new[]
                     {
@@ -89,10 +91,12 @@ namespace Hub7.UI
                     new MenuItem("Minecraft", OnOpenMinecraft),
                     new MenuItem("Плагины", OnOpenPlugins),
                     new MenuItem("-"),
+                    new MenuItem("Пауза уведомлений", OnToggleNotifications),
                     new MenuItem("Открыть папку логов", OnOpenLogs),
                     new MenuItem("Открыть папку VPN", OnOpenVpnFolder),
                     new MenuItem("Открыть папку бэкапов MC", OnOpenMcBackupsFolder),
                     new MenuItem("Открыть папку плагинов", OnOpenPluginsFolder),
+                    new MenuItem("Открыть папку скриншотов", OnOpenScreenshotsFolder),
                     new MenuItem("Выход", OnExit)
                 })
             };
@@ -101,7 +105,7 @@ namespace Hub7.UI
 
         private void ShowBalloon(string title, string text)
         {
-            if (notifyIcon != null)
+            if (notifyIcon != null && !notificationsPaused)
             {
                 notifyIcon.ShowBalloonTip(3000, title, text, ToolTipIcon.Info);
             }
@@ -150,6 +154,11 @@ namespace Hub7.UI
             {
                 logger.Warn("Не удалось зарегистрировать хоткей Ctrl+Space.");
             }
+            if (parser.TryParse("Ctrl+Alt+V", out modifiers, out key) &&
+                !RegisterHotKey(source.Handle, 7003, modifiers, key))
+            {
+                logger.Warn("Не удалось зарегистрировать хоткей Ctrl+Alt+V.");
+            }
         }
 
         private IntPtr MainWindowHook(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
@@ -184,6 +193,14 @@ namespace Hub7.UI
                     searchWindow.Show();
                     searchWindow.Activate();
                 }
+                handled = true;
+            }
+            else if (msg == wmHotkey && wParam.ToInt32() == 7003)
+            {
+                ClipboardWindow window = new ClipboardWindow();
+                window.Owner = mainWindow;
+                window.Show();
+                window.Activate();
                 handled = true;
             }
             return IntPtr.Zero;
@@ -271,6 +288,30 @@ namespace Hub7.UI
             window.Show();
         }
 
+        private void OnOpenSearch(object sender, EventArgs e)
+        {
+            if (searchWindow == null)
+            {
+                searchWindow = new SearchWindow(searchService);
+                searchWindow.Owner = mainWindow;
+            }
+            if (!searchWindow.IsVisible)
+            {
+                searchWindow.Show();
+            }
+            searchWindow.Activate();
+        }
+
+        private void OnToggleNotifications(object sender, EventArgs e)
+        {
+            notificationsPaused = !notificationsPaused;
+            MenuItem item = sender as MenuItem;
+            if (item != null)
+            {
+                item.Checked = notificationsPaused;
+            }
+        }
+
         private void OnMusicMissing(object sender, EventArgs e)
         {
             logger.Warn("Музыкальный плеер ещё не реализован.");
@@ -326,5 +367,6 @@ namespace Hub7.UI
         private void OnOpenVpnFolder(object sender, EventArgs e) { OpenAppDataFolder("vpn"); }
         private void OnOpenMcBackupsFolder(object sender, EventArgs e) { OpenAppDataFolder("mc-backups"); }
         private void OnOpenPluginsFolder(object sender, EventArgs e) { OpenAppDataFolder("plugins"); }
+        private void OnOpenScreenshotsFolder(object sender, EventArgs e) { OpenAppDataFolder("screenshots"); }
     }
 }

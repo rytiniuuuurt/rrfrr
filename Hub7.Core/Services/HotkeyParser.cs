@@ -93,26 +93,41 @@ namespace Hub7.Core.Services
         {
             get
             {
-                using (Microsoft.Win32.RegistryKey key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(RunKey))
+                try
                 {
-                    return key != null && key.GetValue("Hub7") != null;
+                    using (Microsoft.Win32.RegistryKey key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(RunKey))
+                    {
+                        return key != null && key.GetValue("Hub7") != null;
+                    }
+                }
+                catch
+                {
+                    return false;
                 }
             }
         }
 
         public void SetEnabled(bool enabled)
         {
-            using (Microsoft.Win32.RegistryKey key =
-                Microsoft.Win32.Registry.CurrentUser.CreateSubKey(RunKey))
+            try
             {
-                if (enabled)
+                using (Microsoft.Win32.RegistryKey key =
+                    Microsoft.Win32.Registry.CurrentUser.CreateSubKey(RunKey))
                 {
-                    key.SetValue("Hub7", "\"" + System.Reflection.Assembly.GetEntryAssembly().Location + "\"");
+                    if (enabled)
+                    {
+                        string path = System.Reflection.Assembly.GetEntryAssembly().Location;
+                        key.SetValue("Hub7", "\"" + path + "\"");
+                    }
+                    else
+                    {
+                        key.DeleteValue("Hub7", false);
+                    }
                 }
-                else
-                {
-                    key.DeleteValue("Hub7", false);
-                }
+            }
+            catch (Exception exception)
+            {
+                System.Diagnostics.Trace.WriteLine(exception.ToString());
             }
         }
     }
@@ -120,6 +135,11 @@ namespace Hub7.Core.Services
     public sealed class FileLogger
     {
         private readonly object sync = new object();
+
+        public FileLogger()
+        {
+            Rotate();
+        }
 
         public void Info(string message)
         {
@@ -152,6 +172,33 @@ namespace Hub7.Core.Services
                 lock (sync)
                 {
                     System.IO.File.AppendAllText(file, line + Environment.NewLine);
+                }
+            }
+            catch (Exception exception)
+            {
+                System.Diagnostics.Trace.WriteLine(exception.ToString());
+            }
+        }
+
+        private void Rotate()
+        {
+            try
+            {
+                string directory = System.IO.Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                    "Hub7", "logs");
+                if (!System.IO.Directory.Exists(directory))
+                {
+                    return;
+                }
+                DateTime limit = DateTime.Now.AddDays(-7);
+                foreach (string file in System.IO.Directory.GetFiles(directory, "hub7-*.log"))
+                {
+                    System.IO.FileInfo info = new System.IO.FileInfo(file);
+                    if (info.LastWriteTime < limit)
+                    {
+                        System.IO.File.Delete(file);
+                    }
                 }
             }
             catch (Exception exception)
