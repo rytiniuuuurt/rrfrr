@@ -61,8 +61,8 @@ namespace Hub7.UI
 
             notifyIcon = new NotifyIcon
             {
-                Icon = SystemIcons.Application,
-                Text = "Hub7",
+                Icon = CreateTrayIcon(Color.LimeGreen),
+                Text = "Hub7 — активный режим: нет, VPN: выключен",
                 Visible = true,
                 ContextMenu = new ContextMenu(new[]
                 {
@@ -73,6 +73,25 @@ namespace Hub7.UI
                     new MenuItem("Выход", OnExit)
                 })
             };
+            notifyIcon.DoubleClick += OnOpen;
+        }
+
+        private static System.Drawing.Icon CreateTrayIcon(Color statusColor)
+        {
+            using (Bitmap bitmap = new Bitmap(32, 32))
+            using (Graphics graphics = Graphics.FromImage(bitmap))
+            {
+                graphics.Clear(Color.Transparent);
+                graphics.DrawIcon(SystemIcons.Application, new Rectangle(0, 0, 28, 28));
+                using (SolidBrush brush = new SolidBrush(statusColor))
+                using (Pen pen = new Pen(Color.White))
+                {
+                    graphics.FillEllipse(brush, 22, 22, 9, 9);
+                    graphics.DrawEllipse(pen, 22, 22, 9, 9);
+                }
+                IntPtr handle = bitmap.GetHicon();
+                return System.Drawing.Icon.FromHandle(handle);
+            }
         }
 
         private void RegisterMainHotkey()
