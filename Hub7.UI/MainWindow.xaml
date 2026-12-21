@@ -22,7 +22,17 @@
       <Setter Property="Padding" Value="12"/>
       <Setter Property="Width" Value="220"/>
       <Setter Property="Height" Value="150"/>
-      <Setter Property="CornerRadius" Value="12"/>
+      <Setter Property="CornerRadius" Value="14"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="BorderBrush" Value="{StaticResource Hub7GlassHoverBorderBrush}"/>
+          <Setter Property="Effect">
+            <Setter.Value>
+              <DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.38" Color="#000000"/>
+            </Setter.Value>
+          </Setter>
+        </Trigger>
+      </Style.Triggers>
     </Style>
   </Window.Resources>
 
@@ -113,7 +123,7 @@
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
               <DataTemplate>
-                <Border Margin="0,0,8,0" Padding="12,5" CornerRadius="16"
+                <Border Margin="0,0,8,0" Padding="12,5" CornerRadius="18"
                         Background="{StaticResource Hub7PanelBrush}"
                         BorderBrush="{StaticResource Hub7GlassBorderBrush}" BorderThickness="1">
                   <TextBlock Text="{Binding Name}" FontSize="12"/>
@@ -122,16 +132,25 @@
             </ItemsControl.ItemTemplate>
           </ItemsControl>
         </StackPanel>
-        <Border DockPanel.Dock="Bottom" Margin="8,6,8,8" Height="64"
-                Style="{StaticResource GlassCardStyle}" Padding="12">
+        <Border DockPanel.Dock="Bottom" Margin="8,6,8,8" Height="68"
+                HorizontalAlignment="Stretch" Style="{StaticResource GlassCardStyle}" Padding="10">
           <DockPanel>
-            <Ellipse Width="40" Height="40" Fill="{StaticResource Hub7ElevatedBrush}" DockPanel.Dock="Left"/>
-            <StackPanel Margin="10,0" VerticalAlignment="Center">
+            <Border Width="44" Height="44" CornerRadius="10" Background="#20242A"
+                    BorderBrush="{StaticResource Hub7GlassBorderBrush}" BorderThickness="1"
+                    DockPanel.Dock="Left">
+              <TextBlock Text="♫" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel Margin="10,0" VerticalAlignment="Center" Width="260">
               <TextBlock Text="Сейчас играет" FontSize="12" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
               <TextBlock Text="Нет воспроизведения" FontSize="14"/>
             </StackPanel>
-            <Button DockPanel.Dock="Right" Content="Открыть плеер" Style="{StaticResource PrimaryButtonStyle}"
-                    VerticalAlignment="Center" Click="OpenMusicClick"/>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
+              <Button Width="38" Height="38" Content="|◀" Style="{StaticResource IconButtonStyle}" ToolTip="Предыдущий"/>
+              <Button Width="44" Height="44" Margin="4,0" Content="▶" Style="{StaticResource PrimaryButtonStyle}" ToolTip="Воспроизвести"/>
+              <Button Width="38" Height="38" Content="▶|" Style="{StaticResource IconButtonStyle}" ToolTip="Следующий"/>
+              <Button Margin="8,0,0,0" Padding="10,5" Content="Открыть плеер"
+                      Style="{StaticResource SecondaryButtonStyle}" Click="OpenMusicClick"/>
+            </StackPanel>
           </DockPanel>
         </Border>
         <TextBlock DockPanel.Dock="Top" Margin="8,8,8,4" Text="ПРИЛОЖЕНИЯ"
@@ -185,7 +204,7 @@
                    Foreground="{StaticResource Hub7SecondaryTextBrush}"
                    Text="Hub7 · Логи: %APPDATA%\Hub7\logs"/>
         <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="11"
-                   Foreground="{StaticResource Hub7SecondaryTextBrush}" Text="Музыка: стоп"/>
+                   Foreground="{StaticResource Hub7SecondaryTextBrush}" Text="🛡 VPN: выкл  ·  Музыка: стоп"/>
       </DockPanel>
     </Border>
   </Grid>
