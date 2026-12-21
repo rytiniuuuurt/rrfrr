@@ -13,7 +13,7 @@
         ResizeMode="CanResize"
         Style="{StaticResource Hub7WindowStyle}">
   <shell:WindowChrome.WindowChrome>
-    <shell:WindowChrome CaptionHeight="38" CornerRadius="0" GlassFrameThickness="0"
+    <shell:WindowChrome CaptionHeight="74" CornerRadius="0" GlassFrameThickness="0"
                   ResizeBorderThickness="6" UseAeroCaptionButtons="False"/>
   </shell:WindowChrome.WindowChrome>
   <Window.Resources>
@@ -28,62 +28,68 @@
 
   <Grid>
     <Grid.RowDefinitions>
-      <RowDefinition Height="38"/>
+      <RowDefinition Height="74"/>
       <RowDefinition Height="*"/>
     <RowDefinition Height="28"/>
     </Grid.RowDefinitions>
 
-    <Border Grid.Row="0" Background="#20242A" MouseLeftButtonDown="TitleBarMouseLeftButtonDown">
-      <DockPanel>
-        <StackPanel DockPanel.Dock="Left" Margin="12,4,8,4" VerticalAlignment="Center">
-          <TextBlock FontWeight="SemiBold" Text="Hub7"/>
-          <TextBlock FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"
-                     Text="Центр приложений и режимов"/>
-        </StackPanel>
-        <CheckBox DockPanel.Dock="Left" Margin="8,0" VerticalAlignment="Center"
-                  Content="Запускать с Windows" x:Name="AutostartCheckBox"
-                  shell:WindowChrome.IsHitTestVisibleInChrome="True"
-                  Checked="AutostartChanged" Unchecked="AutostartChanged"/>
-        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right"
-                    shell:WindowChrome.IsHitTestVisibleInChrome="True">
-          <Button x:Name="VpnStatusButton" Height="38" Padding="10,0"
-                  Content="VPN: выключен" Style="{StaticResource GhostButtonStyle}"
-                  shell:WindowChrome.IsHitTestVisibleInChrome="True" Click="VpnToggleClick"/>
-          <Button Height="38" Padding="10,0" Content="Обновить"
-                  Style="{StaticResource GhostButtonStyle}" Command="{Binding RefreshCommand}"
-                  shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
-          <Button Height="38" Padding="10,0" Content="Редактировать режимы"
-                  Style="{StaticResource GhostButtonStyle}" Click="EditModesClick"
-                  shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
-          <Button Height="38" Padding="10,0" Content="Поиск"
-                  Style="{StaticResource GhostButtonStyle}" Click="OpenSearchClick"
-                  shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
-          <Button Height="38" Padding="10,0" Content="Буфер"
-                  Style="{StaticResource GhostButtonStyle}" Click="OpenClipboardClick"
-                  shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
-          <Button Height="38" Padding="10,0" Content="VPN"
-                  Style="{StaticResource GhostButtonStyle}" Click="OpenVpnClick"
-                  shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
-          <Button Height="38" Padding="10,0" Content="Музыка"
-                  Style="{StaticResource GhostButtonStyle}" Click="OpenMusicClick"
-                  shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
-          <Button Height="38" Padding="10,0" Content="Minecraft"
-                  Style="{StaticResource GhostButtonStyle}" Click="OpenMinecraftClick"
-                  shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
-          <Button Height="38" Padding="10,0" Content="Плагины"
-                  Style="{StaticResource GhostButtonStyle}" Click="OpenPluginsClick"
-                  shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
-          <Button Width="46" Height="38" Content="—" ToolTip="Свернуть"
-                  Style="{StaticResource GhostButtonStyle}" Click="MinimizeClick"
-                  shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
-          <Button Width="46" Height="38" Content="□" ToolTip="Развернуть"
-                  Style="{StaticResource GhostButtonStyle}" Click="MaximizeClick"
-                  shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
-          <Button Width="46" Height="38" Content="×" ToolTip="Закрыть"
-                  Style="{StaticResource DangerButtonStyle}" Click="CloseClick"
-                  shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
-        </StackPanel>
-      </DockPanel>
+    <Border Grid.Row="0" Background="#CC20242A" BorderBrush="{StaticResource Hub7GlassBorderBrush}"
+            BorderThickness="0,0,0,1" MouseLeftButtonDown="TitleBarMouseLeftButtonDown">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="38"/>
+          <RowDefinition Height="36"/>
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0">
+          <Border Width="28" Height="28" Margin="10,5,8,5" CornerRadius="8"
+                  Background="{StaticResource Hub7AccentBrush}" DockPanel.Dock="Left"
+                  IsHitTestVisible="False">
+            <TextBlock Text="H" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <StackPanel Margin="0,3" IsHitTestVisible="False">
+            <TextBlock Text="Hub7" FontWeight="SemiBold"/>
+            <TextBlock Text="Центр приложений и режимов" FontSize="11"
+                       Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+          </StackPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right"
+                      shell:WindowChrome.IsHitTestVisibleInChrome="True">
+            <Button Width="46" Height="38" Content="—" ToolTip="Свернуть"
+                    Style="{StaticResource GhostButtonStyle}" Click="MinimizeClick"/>
+            <Button Width="46" Height="38" Content="□" ToolTip="Развернуть"
+                    Style="{StaticResource GhostButtonStyle}" Click="MaximizeClick"/>
+            <Button Width="46" Height="38" Content="×" ToolTip="Закрыть"
+                    Style="{StaticResource DangerButtonStyle}" Click="CloseClick"/>
+          </StackPanel>
+        </DockPanel>
+        <DockPanel Grid.Row="1" Margin="8,0"
+                   shell:WindowChrome.IsHitTestVisibleInChrome="True">
+          <Border DockPanel.Dock="Left" Padding="8,3" Margin="0,0,8,0" CornerRadius="18"
+                  Background="#252A31" BorderBrush="{StaticResource Hub7GlassBorderBrush}" BorderThickness="1">
+            <CheckBox Content="Запускать с Windows" x:Name="AutostartCheckBox"
+                      Checked="AutostartChanged" Unchecked="AutostartChanged"/>
+          </Border>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Height="30" Margin="2,0" Padding="8,3" Content="⟳ Обновить"
+                    Style="{StaticResource SecondaryButtonStyle}" Command="{Binding RefreshCommand}"/>
+            <Button Height="30" Margin="2,0" Padding="8,3" Content="⚙ Режимы"
+                    Style="{StaticResource SecondaryButtonStyle}" Click="EditModesClick"/>
+            <Button Height="30" Margin="2,0" Padding="8,3" Content="⌕ Поиск"
+                    Style="{StaticResource SecondaryButtonStyle}" Click="OpenSearchClick"/>
+            <Button Height="30" Margin="2,0" Padding="8,3" Content="▣ Буфер"
+                    Style="{StaticResource SecondaryButtonStyle}" Click="OpenClipboardClick"/>
+            <Button x:Name="VpnStatusButton" Height="30" Margin="2,0" Padding="8,3" Content="VPN: выключен"
+                    Style="{StaticResource SecondaryButtonStyle}" Click="VpnToggleClick"/>
+            <Button Height="30" Margin="2,0" Padding="8,3" Content="◈ VPN"
+                    Style="{StaticResource SecondaryButtonStyle}" Click="OpenVpnClick"/>
+            <Button Height="30" Margin="2,0" Padding="8,3" Content="♫ Музыка"
+                    Style="{StaticResource SecondaryButtonStyle}" Click="OpenMusicClick"/>
+            <Button Height="30" Margin="2,0" Padding="8,3" Content="◆ Minecraft"
+                    Style="{StaticResource SecondaryButtonStyle}" Click="OpenMinecraftClick"/>
+            <Button Height="30" Margin="2,0" Padding="8,3" Content="⋮ Плагины"
+                    Style="{StaticResource SecondaryButtonStyle}" Click="OpenPluginsClick"/>
+          </StackPanel>
+        </DockPanel>
+      </Grid>
     </Border>
 
     <Grid Grid.Row="1" ClipToBounds="True">

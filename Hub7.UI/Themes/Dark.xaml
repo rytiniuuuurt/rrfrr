@@ -25,10 +25,10 @@
   <DropShadowEffect x:Key="Hub7GlassShadow" BlurRadius="16" ShadowDepth="3" Opacity="0.35" Color="#000000"/>
 
   <!-- Design tokens -->
-  <CornerRadius x:Key="Hub7ButtonCornerRadius">8</CornerRadius>
-  <CornerRadius x:Key="Hub7CardCornerRadius">12</CornerRadius>
-  <CornerRadius x:Key="Hub7WindowCornerRadius">14</CornerRadius>
-  <CornerRadius x:Key="Hub7ChipCornerRadius">16</CornerRadius>
+  <CornerRadius x:Key="Hub7ButtonCornerRadius">10</CornerRadius>
+  <CornerRadius x:Key="Hub7CardCornerRadius">14</CornerRadius>
+  <CornerRadius x:Key="Hub7WindowCornerRadius">16</CornerRadius>
+  <CornerRadius x:Key="Hub7ChipCornerRadius">18</CornerRadius>
   <Thickness x:Key="Hub7Spacing4">4</Thickness>
   <Thickness x:Key="Hub7Spacing8">8</Thickness>
   <Thickness x:Key="Hub7Spacing12">12</Thickness>
@@ -180,6 +180,32 @@
 
   <Style TargetType="CheckBox">
     <Setter Property="Foreground" Value="{StaticResource Hub7TextBrush}"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="CheckBox">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Border x:Name="Box" Width="18" Height="18" Margin="0,0,8,0" CornerRadius="5"
+                    Background="#20242A" BorderBrush="{StaticResource Hub7GlassBorderBrush}" BorderThickness="1">
+              <TextBlock x:Name="Mark" Text="✓" Foreground="White" FontSize="12" FontWeight="Bold"
+                         HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+            </Border>
+            <ContentPresenter VerticalAlignment="Center"/>
+          </StackPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Box" Property="Background" Value="{StaticResource Hub7AccentBrush}"/>
+              <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Hub7AccentHoverBrush}"/>
+              <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Hub7GlassHoverBorderBrush}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
   </Style>
 
   <Style TargetType="ToolTip">
@@ -192,7 +218,7 @@
 
   <ControlTemplate x:Key="Hub7ButtonTemplate" TargetType="Button">
     <Border x:Name="RootBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" RenderTransformOrigin="0.5,0.5"
+            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" RenderTransformOrigin="0.5,0.5"
             Effect="{StaticResource Hub7GlassShadow}">
       <Border.RenderTransform><ScaleTransform ScaleX="1" ScaleY="1"/></Border.RenderTransform>
       <Grid ClipToBounds="True">
