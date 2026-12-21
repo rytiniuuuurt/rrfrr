@@ -291,17 +291,77 @@
           <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel HorizontalAlignment="Left"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate>
-              <Border x:Name="TileRoot" Width="240" Height="168" Margin="8"
+              <Border x:Name="TileRoot" Width="240" Height="168" Margin="12,8"
                       CornerRadius="14" Padding="12"
                       Background="#CC252A31" BorderBrush="#55FFFFFF" BorderThickness="1"
                       Effect="{StaticResource Hub7GlassShadow}">
                 <Grid>
-                  <Grid.RowDefinitions><RowDefinition Height="56"/><RowDefinition Height="*"/><RowDefinition Height="34"/><RowDefinition Height="20"/></Grid.RowDefinitions>
-                  <Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                  <Image x:Name="AppIcon" Grid.Row="0" Grid.Column="0" Width="48" Height="48" Source="{Binding Icon}"/>
-                  <TextBlock Grid.Row="0" Grid.Column="1" Margin="8,4" FontSize="16" FontWeight="SemiBold" Text="{Binding Name}" TextWrapping="Wrap"/>
-                  <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,8">
-                    <Ellipse x:Name="StatusDot" Width="9" Height="9" Margin="0,0,7,0" Fill="{StaticResource Hub7SecondaryTextBrush}">
+                  <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="*"/><RowDefinition Height="34"/><RowDefinition Height="20"/></Grid.RowDefinitions>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="36"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                  <Border Grid.Row="0" Grid.Column="0" Width="36" Height="36" CornerRadius="9"
+                          BorderBrush="#55FFFFFF" BorderThickness="1">
+                    <Border.Background>
+                      <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#4D72A8" Offset="0"/>
+                        <GradientStop Color="#252A31" Offset="1"/>
+                      </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid>
+                      <Image x:Name="AppIcon" Width="34" Height="34" Source="{Binding Icon}" Stretch="Uniform"/>
+                      <TextBlock Text="S" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold">
+                        <TextBlock.Style>
+                          <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                              <DataTrigger Binding="{Binding Name}" Value="Steam"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </TextBlock.Style>
+                      </TextBlock>
+                      <TextBlock Text="V" Foreground="#CDD3FF" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold">
+                        <TextBlock.Style>
+                          <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                              <DataTrigger Binding="{Binding Name}" Value="Vesktop"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </TextBlock.Style>
+                      </TextBlock>
+                      <TextBlock Text="LC" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="10" FontWeight="Bold">
+                        <TextBlock.Style>
+                          <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                              <DataTrigger Binding="{Binding Name}" Value="Legacy Launcher"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </TextBlock.Style>
+                      </TextBlock>
+                      <Ellipse Width="30" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Ellipse.Fill>
+                          <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#DB4437" Offset="0"/>
+                            <GradientStop Color="#F4B400" Offset="0.34"/>
+                            <GradientStop Color="#0F9D58" Offset="0.67"/>
+                            <GradientStop Color="#4285F4" Offset="1"/>
+                          </LinearGradientBrush>
+                        </Ellipse.Fill>
+                        <Ellipse.Style>
+                          <Style TargetType="Ellipse">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                              <DataTrigger Binding="{Binding Name}" Value="Браузер"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </Ellipse.Style>
+                      </Ellipse>
+                    </Grid>
+                  </Border>
+                  <StackPanel Grid.Row="0" Grid.Column="1" Margin="8,2,0,0" VerticalAlignment="Center">
+                    <TextBlock FontSize="14" FontWeight="SemiBold" Text="{Binding Name}" TextWrapping="Wrap"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                    <Ellipse x:Name="StatusDot" Width="8" Height="8" Margin="0,0,6,0" Fill="{StaticResource Hub7SecondaryTextBrush}">
                       <Ellipse.Style>
                         <Style TargetType="Ellipse">
                           <Style.Triggers>
@@ -324,7 +384,8 @@
                         </Style>
                       </Ellipse.Style>
                     </Ellipse>
-                    <TextBlock Foreground="{StaticResource Hub7SecondaryTextBrush}" Text="{Binding StatusText}"/>
+                      <TextBlock FontSize="12" Foreground="{StaticResource Hub7SecondaryTextBrush}" Text="{Binding StatusText}"/>
+                    </StackPanel>
                   </StackPanel>
                   <DockPanel Grid.Row="2" Grid.ColumnSpan="2">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -341,7 +402,18 @@
                           </Style>
                         </Button.Style>
                       </Button>
-                      <Button Width="30" Height="30" Content="⋯" Style="{StaticResource IconButtonStyle}" ToolTip="Дополнительно"/>
+                      <Button Width="30" Height="30" Content="⋯" ToolTip="Дополнительно">
+                        <Button.Style>
+                          <Style TargetType="Button" BasedOn="{StaticResource IconButtonStyle}">
+                            <Setter Property="Visibility" Value="Visible"/>
+                            <Style.Triggers>
+                              <DataTrigger Binding="{Binding Name}" Value="Legacy Launcher">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </Button.Style>
+                      </Button>
                     </StackPanel>
                     <Button Width="138" Height="30" Command="{Binding StartCommand}">
                       <Button.Style>
@@ -370,9 +442,9 @@
                       <TextBlock Text="■ Остановить"/>
                     </Button>
                   </DockPanel>
-                  <TextBlock Grid.Row="3" Grid.ColumnSpan="2" Text="Настройки" FontSize="10"
+                  <TextBlock Grid.Row="3" Grid.ColumnSpan="2" Text="Настройки" FontSize="11"
                              Foreground="{StaticResource Hub7SecondaryTextBrush}"
-                             HorizontalAlignment="Right" Margin="0,4,0,0"/>
+                             HorizontalAlignment="Center" Margin="0,4,0,0"/>
                 </Grid>
               </Border>
             </DataTemplate>

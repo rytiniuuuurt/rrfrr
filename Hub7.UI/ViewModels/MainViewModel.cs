@@ -55,7 +55,7 @@ namespace Hub7.UI.ViewModels
 
             refreshTimer = new DispatcherTimer
             {
-                Interval = TimeSpan.FromSeconds(2)
+                Interval = TimeSpan.FromSeconds(1)
             };
             refreshTimer.Tick += OnRefreshTick;
         }
