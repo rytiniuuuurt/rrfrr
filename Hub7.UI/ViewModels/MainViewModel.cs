@@ -16,6 +16,11 @@ namespace Hub7.UI.ViewModels
         private readonly IconService iconService;
         private readonly DispatcherTimer refreshTimer;
 
+        public Hub7Config Config
+        {
+            get { return config; }
+        }
+
         /// <summary>Создаёт модель главного окна.</summary>
         public MainViewModel(
             Hub7Config config,

@@ -152,6 +152,28 @@ namespace Hub7.UI
             Hide();
         }
 
+        private void EditModesClick(object sender, RoutedEventArgs e)
+        {
+            MainViewModel viewModel = DataContext as MainViewModel;
+            if (viewModel == null)
+            {
+                return;
+            }
+
+            try
+            {
+                ModeEditorWindow window = new ModeEditorWindow(viewModel.Config);
+                window.Owner = this;
+                window.ShowDialog();
+            }
+            catch (Exception exception)
+            {
+                System.Diagnostics.Trace.WriteLine(exception.ToString());
+                MessageBox.Show("Не удалось открыть редактор режимов: " + exception.Message,
+                    "Hub7", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         private void ToggleMaximize()
         {
             WindowState = WindowState == WindowState.Maximized

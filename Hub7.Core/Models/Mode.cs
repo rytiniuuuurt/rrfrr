@@ -19,6 +19,10 @@ namespace Hub7.Core.Models
         [DataMember]
         public string Hotkey { get; set; }
 
+        /// <summary>Цвет акцента режима в формате HEX.</summary>
+        [DataMember]
+        public string AccentColor { get; set; }
+
         /// <summary>Действия, выполняемые при активации режима.</summary>
         [DataMember]
         public List<ModeAction> Actions { get; set; }
@@ -27,6 +31,7 @@ namespace Hub7.Core.Models
         public Mode()
         {
             Actions = new List<ModeAction>();
+            AccentColor = "#007ACC";
         }
     }
 }
