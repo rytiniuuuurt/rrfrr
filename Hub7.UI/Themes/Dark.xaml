@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:behaviors="clr-namespace:Hub7.UI.Behaviors">
   <SolidColorBrush x:Key="Hub7WindowBrush" Color="#1B1E23"/>
   <SolidColorBrush x:Key="Hub7PanelBrush" Color="#252A31"/>
   <SolidColorBrush x:Key="Hub7ElevatedBrush" Color="#2C323B"/>
@@ -37,6 +38,33 @@
     <Setter Property="Padding" Value="8,5"/>
     <Setter Property="FontFamily" Value="Segoe UI"/>
     <Setter Property="FontSize" Value="14"/>
+    <Style.Triggers>
+      <Trigger Property="IsKeyboardFocused" Value="True">
+        <Setter Property="BorderBrush" Value="{StaticResource Hub7AccentBrush}"/>
+        <Setter Property="Effect">
+          <Setter.Value>
+            <DropShadowEffect BlurRadius="8" ShadowDepth="0" Opacity="0.3" Color="#007ACC"/>
+          </Setter.Value>
+        </Setter>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <Style TargetType="ListBoxItem">
+    <Setter Property="BorderBrush" Value="#343A40"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="8,6"/>
+    <Setter Property="Margin" Value="0,2"/>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="#2C323B"/>
+        <Setter Property="BorderBrush" Value="#55FFFFFF"/>
+      </Trigger>
+      <Trigger Property="IsSelected" Value="True">
+        <Setter Property="Background" Value="#007ACC"/>
+        <Setter Property="BorderBrush" Value="#1C97EA"/>
+      </Trigger>
+    </Style.Triggers>
   </Style>
 
   <Style TargetType="ComboBox">
@@ -90,11 +118,21 @@
           </BeginStoryboard>
         </Trigger.EnterActions>
         <Setter TargetName="RootBorder" Property="BorderBrush" Value="{DynamicResource Hub7AccentHoverBrush}"/>
+        <Setter TargetName="RootBorder" Property="Background" Value="#2C323B"/>
       </Trigger>
       <Trigger Property="IsPressed" Value="True">
+        <Setter TargetName="RootBorder" Property="Background" Value="{DynamicResource Hub7AccentPressedBrush}"/>
         <Setter TargetName="RootBorder" Property="RenderTransform">
           <Setter.Value>
             <ScaleTransform ScaleX="0.98" ScaleY="0.98"/>
+          </Setter.Value>
+        </Setter>
+      </Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True">
+        <Setter TargetName="RootBorder" Property="BorderBrush" Value="{DynamicResource Hub7AccentBrush}"/>
+        <Setter TargetName="RootBorder" Property="Effect">
+          <Setter.Value>
+            <DropShadowEffect BlurRadius="8" ShadowDepth="0" Opacity="0.3" Color="#007ACC"/>
           </Setter.Value>
         </Setter>
       </Trigger>
@@ -112,6 +150,7 @@
     <Setter Property="Padding" Value="12,7"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="Focusable" Value="True"/>
+    <Setter Property="behaviors:RippleBehavior.IsEnabled" Value="True"/>
     <Setter Property="Template" Value="{StaticResource Hub7ButtonTemplate}"/>
   </Style>
 
