@@ -79,24 +79,33 @@
                       Checked="AutostartChanged" Unchecked="AutostartChanged"/>
           </Border>
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button Height="30" Margin="2,0" Padding="8,3" Content="⟳ Обновить"
-                    Style="{StaticResource SecondaryButtonStyle}" Command="{Binding RefreshCommand}"/>
-            <Button Height="30" Margin="2,0" Padding="8,3" Content="⚙ Режимы"
-                    Style="{StaticResource SecondaryButtonStyle}" Click="EditModesClick"/>
-            <Button Height="30" Margin="2,0" Padding="8,3" Content="⌕ Поиск"
-                    Style="{StaticResource SecondaryButtonStyle}" Click="OpenSearchClick"/>
-            <Button Height="30" Margin="2,0" Padding="8,3" Content="▣ Буфер"
-                    Style="{StaticResource SecondaryButtonStyle}" Click="OpenClipboardClick"/>
+            <Button Height="30" Margin="2,0" Padding="8,3" Style="{StaticResource SecondaryButtonStyle}"
+                    Command="{Binding RefreshCommand}" ToolTip="Обновить">
+              <StackPanel Orientation="Horizontal"><Path Width="14" Height="14" Margin="0,0,5,0" Data="{StaticResource Hub7IconRefresh}" Stroke="{StaticResource Hub7TextBrush}" StrokeThickness="1.4"/><TextBlock Text="Обновить"/></StackPanel>
+            </Button>
+            <Button Height="30" Margin="2,0" Padding="8,3" Style="{StaticResource SecondaryButtonStyle}" Click="EditModesClick">
+              <StackPanel Orientation="Horizontal"><Path Width="14" Height="14" Margin="0,0,5,0" Data="{StaticResource Hub7IconEdit}" Stroke="{StaticResource Hub7TextBrush}" StrokeThickness="1.2"/><TextBlock Text="Режимы"/></StackPanel>
+            </Button>
+            <Button Height="30" Margin="2,0" Padding="8,3" Style="{StaticResource SecondaryButtonStyle}" Click="OpenSearchClick">
+              <StackPanel Orientation="Horizontal"><Path Width="14" Height="14" Margin="0,0,5,0" Data="{StaticResource Hub7IconSearch}" Stroke="{StaticResource Hub7TextBrush}" StrokeThickness="1.4"/><TextBlock Text="Поиск"/></StackPanel>
+            </Button>
+            <Button Height="30" Margin="2,0" Padding="8,3" Style="{StaticResource SecondaryButtonStyle}" Click="OpenClipboardClick">
+              <StackPanel Orientation="Horizontal"><Path Width="14" Height="14" Margin="0,0,5,0" Data="{StaticResource Hub7IconClipboard}" Stroke="{StaticResource Hub7TextBrush}" StrokeThickness="1.2"/><TextBlock Text="Буфер"/></StackPanel>
+            </Button>
             <Button x:Name="VpnStatusButton" Height="30" Margin="2,0" Padding="8,3" Content="VPN: выключен"
                     Style="{StaticResource SecondaryButtonStyle}" Click="VpnToggleClick"/>
-            <Button Height="30" Margin="2,0" Padding="8,3" Content="◈ VPN"
-                    Style="{StaticResource SecondaryButtonStyle}" Click="OpenVpnClick"/>
-            <Button Height="30" Margin="2,0" Padding="8,3" Content="♫ Музыка"
-                    Style="{StaticResource SecondaryButtonStyle}" Click="OpenMusicClick"/>
-            <Button Height="30" Margin="2,0" Padding="8,3" Content="◆ Minecraft"
-                    Style="{StaticResource SecondaryButtonStyle}" Click="OpenMinecraftClick"/>
-            <Button Height="30" Margin="2,0" Padding="8,3" Content="⋮ Плагины"
-                    Style="{StaticResource SecondaryButtonStyle}" Click="OpenPluginsClick"/>
+            <Button Height="30" Margin="2,0" Padding="8,3" Style="{StaticResource SecondaryButtonStyle}" Click="OpenVpnClick">
+              <StackPanel Orientation="Horizontal"><Path Width="14" Height="14" Margin="0,0,5,0" Data="{StaticResource Hub7IconVpn}" Stroke="{StaticResource Hub7TextBrush}" StrokeThickness="1.2"/><TextBlock Text="VPN"/></StackPanel>
+            </Button>
+            <Button Height="30" Margin="2,0" Padding="8,3" Style="{StaticResource SecondaryButtonStyle}" Click="OpenMusicClick">
+              <StackPanel Orientation="Horizontal"><Path Width="14" Height="14" Margin="0,0,5,0" Data="{StaticResource Hub7IconMusic}" Stroke="{StaticResource Hub7TextBrush}" StrokeThickness="1.2"/><TextBlock Text="Музыка"/></StackPanel>
+            </Button>
+            <Button Height="30" Margin="2,0" Padding="8,3" Style="{StaticResource SecondaryButtonStyle}" Click="OpenMinecraftClick">
+              <StackPanel Orientation="Horizontal"><Path Width="14" Height="14" Margin="0,0,5,0" Data="{StaticResource Hub7IconMinecraft}" Stroke="{StaticResource Hub7TextBrush}" StrokeThickness="1.2"/><TextBlock Text="Minecraft"/></StackPanel>
+            </Button>
+            <Button Height="30" Margin="2,0" Padding="8,3" Style="{StaticResource SecondaryButtonStyle}" Click="OpenPluginsClick">
+              <StackPanel Orientation="Horizontal"><Path Width="14" Height="14" Margin="0,0,5,0" Data="{StaticResource Hub7IconPlugins}" Stroke="{StaticResource Hub7TextBrush}" StrokeThickness="1.2"/><TextBlock Text="Плагины"/></StackPanel>
+            </Button>
           </StackPanel>
         </DockPanel>
       </Grid>

@@ -130,11 +130,29 @@ namespace Hub7.UI.Behaviors
                 canvas.Children.Remove(ripple);
             };
 
-            ripple.BeginAnimation(Canvas.LeftProperty, leftAnimation);
-            ripple.BeginAnimation(Canvas.TopProperty, topAnimation);
-            ripple.BeginAnimation(FrameworkElement.WidthProperty, widthAnimation);
-            ripple.BeginAnimation(FrameworkElement.HeightProperty, heightAnimation);
-            ripple.BeginAnimation(UIElement.OpacityProperty, opacityAnimation);
+            Storyboard storyboard = new Storyboard();
+            storyboard.Duration = duration;
+            storyboard.Children.Add(leftAnimation);
+            storyboard.Children.Add(topAnimation);
+            storyboard.Children.Add(widthAnimation);
+            storyboard.Children.Add(heightAnimation);
+            storyboard.Children.Add(opacityAnimation);
+            Storyboard.SetTarget(leftAnimation, ripple);
+            Storyboard.SetTarget(topAnimation, ripple);
+            Storyboard.SetTarget(widthAnimation, ripple);
+            Storyboard.SetTarget(heightAnimation, ripple);
+            Storyboard.SetTarget(opacityAnimation, ripple);
+            Storyboard.SetTargetProperty(leftAnimation,
+                new PropertyPath("(Canvas.Left)"));
+            Storyboard.SetTargetProperty(topAnimation,
+                new PropertyPath("(Canvas.Top)"));
+            Storyboard.SetTargetProperty(widthAnimation,
+                new PropertyPath("(FrameworkElement.Width)"));
+            Storyboard.SetTargetProperty(heightAnimation,
+                new PropertyPath("(FrameworkElement.Height)"));
+            Storyboard.SetTargetProperty(opacityAnimation,
+                new PropertyPath("(UIElement.Opacity)"));
+            storyboard.Begin(ripple, true);
         }
     }
 }
