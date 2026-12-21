@@ -176,6 +176,8 @@
     <Setter Property="Padding" Value="4"/>
   </Style>
 
+  <Style TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}"/>
+
   <Style x:Key="GlassCardStyle" TargetType="Border">
     <Setter Property="Background" Value="#CC252A31"/>
     <Setter Property="BorderBrush" Value="{StaticResource Hub7GlassBorderBrush}"/>
