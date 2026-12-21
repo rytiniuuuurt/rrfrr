@@ -7,7 +7,7 @@
         AllowsTransparency="True" Background="#660F1218"
         Style="{StaticResource Hub7WindowStyle}">
   <shell:WindowChrome.WindowChrome>
-    <shell:WindowChrome CaptionHeight="112" CornerRadius="16" GlassFrameThickness="0"
+    <shell:WindowChrome CaptionHeight="120" CornerRadius="16" GlassFrameThickness="0"
                         ResizeBorderThickness="6" UseAeroCaptionButtons="False"/>
   </shell:WindowChrome.WindowChrome>
   <Window.Resources>
@@ -19,7 +19,7 @@
   </Window.Resources>
   <Grid Background="#660F1218">
     <Grid.RowDefinitions>
-      <RowDefinition Height="112"/>
+      <RowDefinition Height="120"/>
       <RowDefinition Height="*"/>
       <RowDefinition Height="30"/>
     </Grid.RowDefinitions>
@@ -27,8 +27,8 @@
             CornerRadius="0,0,16,16" MouseLeftButtonDown="TitleBarMouseLeftButtonDown">
       <Grid>
         <Grid.RowDefinitions>
-          <RowDefinition Height="72"/>
-          <RowDefinition Height="40"/>
+          <RowDefinition Height="76"/>
+          <RowDefinition Height="44"/>
         </Grid.RowDefinitions>
         <DockPanel Grid.Row="0">
           <Border Width="40" Height="40" Margin="14,0,10,0" CornerRadius="12"
@@ -45,20 +45,17 @@
             <TextBlock Text="Центр приложений и режимов" FontSize="11"
                        Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
           </StackPanel>
-          <StackPanel Orientation="Vertical" HorizontalAlignment="Right" Margin="0,4,8,0"
+          <StackPanel Orientation="Vertical" HorizontalAlignment="Right" Margin="0,2,8,0"
                       shell:WindowChrome.IsHitTestVisibleInChrome="True">
-            <Border CornerRadius="12" Padding="2" Background="#66252A31"
-                    BorderBrush="#55FFFFFF" BorderThickness="1">
-              <StackPanel Orientation="Horizontal">
-                <Button Width="46" Height="34" Content="—" ToolTip="Свернуть"
-                        Style="{StaticResource GhostButtonStyle}" Click="MinimizeClick"/>
-                <Button Width="46" Height="34" Content="□" ToolTip="Развернуть"
-                        Style="{StaticResource GhostButtonStyle}" Click="MaximizeClick"/>
-                <Button Width="46" Height="34" Content="×" ToolTip="Закрыть"
-                        Style="{StaticResource DangerButtonStyle}" Click="CloseClick"/>
-              </StackPanel>
-            </Border>
-            <CheckBox x:Name="AutostartCheckBox" Margin="0,2,4,0"
+            <StackPanel Orientation="Horizontal">
+              <Button Width="46" Height="34" Content="—" ToolTip="Свернуть"
+                      Style="{StaticResource GhostButtonStyle}" Click="MinimizeClick"/>
+              <Button Width="46" Height="34" Content="□" ToolTip="Развернуть"
+                      Style="{StaticResource GhostButtonStyle}" Click="MaximizeClick"/>
+              <Button Width="46" Height="34" Content="×" ToolTip="Закрыть"
+                      Style="{StaticResource DangerButtonStyle}" Click="CloseClick"/>
+            </StackPanel>
+            <CheckBox x:Name="AutostartCheckBox" Margin="0,1,4,0"
                       HorizontalAlignment="Right" Content="Запускать с Windows"
                       Checked="AutostartChanged" Unchecked="AutostartChanged"/>
           </StackPanel>
@@ -123,31 +120,44 @@
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <Border DockPanel.Dock="Bottom" Height="94" Margin="18,12,18,0" CornerRadius="16"
-                Background="#55252A31" BorderBrush="#77FFFFFF" BorderThickness="1" Padding="12"
+        <Border DockPanel.Dock="Bottom" Height="82" Margin="18,12,18,0" CornerRadius="16"
+                Background="#55252A31" BorderBrush="#77FFFFFF" BorderThickness="1" Padding="10,6"
                 Effect="{StaticResource Hub7GlassShadow}">
-          <DockPanel>
-            <Border Width="58" Height="58" CornerRadius="12" Background="#242A35" DockPanel.Dock="Left">
-              <TextBlock Text="♫" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            </Border>
-            <StackPanel Width="230" Margin="12,0" VerticalAlignment="Center">
+          <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="14"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <DockPanel Grid.Row="0">
               <TextBlock Text="Сейчас играет" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
-              <TextBlock x:Name="NowPlayingTitle" Text="Нет воспроизведения" FontSize="15" FontWeight="SemiBold"/>
-              <TextBlock x:Name="NowPlayingArtist" Text="Выберите трек" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
-              <TextBlock x:Name="NowPlayingTime" Text="00:00 / 00:00" FontFamily="Consolas" FontSize="11"/>
-            </StackPanel>
-            <DockPanel Width="220" VerticalAlignment="Center">
-              <Slider x:Name="NowPlayingPosition" DockPanel.Dock="Top" Minimum="0" Maximum="100" IsEnabled="False"/>
-              <TextBlock Text="🔊" DockPanel.Dock="Left" Margin="0,0,6,0"/>
-              <Slider x:Name="NowPlayingVolume" Minimum="0" Maximum="100" Value="70"/>
+              <Button DockPanel.Dock="Right" Width="22" Height="18" Padding="0"
+                      HorizontalAlignment="Right" Content="×" Style="{StaticResource GhostButtonStyle}" ToolTip="Скрыть панель"/>
             </DockPanel>
-            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
-              <Button Width="38" Height="38" Style="{StaticResource IconButtonStyle}" ToolTip="Предыдущий"><TextBlock Text="|◀"/></Button>
-              <Button x:Name="NowPlayingPlayButton" Width="44" Height="44" Margin="4,0" Style="{StaticResource PrimaryButtonStyle}" ToolTip="Воспроизвести"><TextBlock Text="▶"/></Button>
-              <Button Width="38" Height="38" Style="{StaticResource IconButtonStyle}" ToolTip="Следующий"><TextBlock Text="▶|"/></Button>
-              <Button Margin="8,0,0,0" Content="Открыть плеер" Style="{StaticResource SecondaryButtonStyle}" Click="OpenMusicClick"/>
-            </StackPanel>
-          </DockPanel>
+            <DockPanel Grid.Row="1">
+              <Border Width="48" Height="48" CornerRadius="9" Background="#242A35" DockPanel.Dock="Left">
+                <TextBlock Text="♫" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <StackPanel Width="150" Margin="10,0" VerticalAlignment="Center">
+                <TextBlock x:Name="NowPlayingTitle" Text="Нет воспроизведения" FontSize="14" FontWeight="SemiBold"/>
+                <TextBlock x:Name="NowPlayingArtist" Text="Выберите трек" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+              </StackPanel>
+              <StackPanel Width="120" Margin="4,0" VerticalAlignment="Center">
+                <TextBlock Text="≈ ≋ ≈ ≋ ≋ ≈ ≋ ≋ ≈" FontFamily="Consolas" Foreground="#7A8798" FontSize="11"
+                           TextAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                <Slider x:Name="NowPlayingPosition" Minimum="0" Maximum="100" IsEnabled="False"/>
+              </StackPanel>
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                <Button Width="34" Height="34" Style="{StaticResource IconButtonStyle}" ToolTip="Предыдущий"><TextBlock Text="⏮"/></Button>
+                <Button x:Name="NowPlayingPlayButton" Width="40" Height="40" Margin="4,0" Style="{StaticResource PrimaryButtonStyle}" ToolTip="Воспроизвести"><TextBlock Text="▶"/></Button>
+                <Button Width="34" Height="34" Style="{StaticResource IconButtonStyle}" ToolTip="Следующий"><TextBlock Text="⏭"/></Button>
+              </StackPanel>
+              <StackPanel Width="150" Orientation="Horizontal" VerticalAlignment="Center" DockPanel.Dock="Right" Margin="8,0">
+                <TextBlock Text="🔊" Margin="0,0,5,0"/>
+                <Slider x:Name="NowPlayingVolume" Width="82" Minimum="0" Maximum="100" Value="70"/>
+              </StackPanel>
+              <TextBlock x:Name="NowPlayingTime" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0"
+                         Text="00:00 / 00:00" FontFamily="Consolas" FontSize="11"/>
+              <Button Margin="8,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Right"
+                      Content="Открыть плеер" Style="{StaticResource SecondaryButtonStyle}" Click="OpenMusicClick"/>
+            </DockPanel>
+          </Grid>
         </Border>
         <TextBlock DockPanel.Dock="Top" Margin="8,4,8,4" Text="ПРИЛОЖЕНИЯ"
                    FontSize="12" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
@@ -167,11 +177,11 @@
           <TextBlock FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"
                      Text="↻ Обновить"/>
         </StackPanel>
-        <ItemsControl ItemsSource="{Binding Tiles}" HorizontalAlignment="Center" MaxWidth="960">
-          <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel HorizontalAlignment="Center"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl ItemsSource="{Binding Tiles}" HorizontalAlignment="Left" HorizontalContentAlignment="Left" MaxWidth="1200">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel HorizontalAlignment="Left"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate>
-              <Border x:Name="TileRoot" Style="{StaticResource TileStyle}" Padding="12">
+              <Border x:Name="TileRoot" Style="{StaticResource TileStyle}" Width="240" Padding="12">
                 <Grid>
                   <Grid.RowDefinitions><RowDefinition Height="56"/><RowDefinition Height="*"/><RowDefinition Height="34"/></Grid.RowDefinitions>
                   <Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -183,10 +193,20 @@
                   </StackPanel>
                   <DockPanel Grid.Row="2" Grid.ColumnSpan="2">
                     <Button DockPanel.Dock="Right" Width="28" Height="30" Content="⋯" Style="{StaticResource IconButtonStyle}" ToolTip="Настройки"/>
-                    <Button Width="78" Margin="0,0,3,0" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding StartCommand}">
+                    <Button Width="84" Margin="0,0,3,0" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding StartCommand}">
                       <TextBlock Text="▶ Запустить" TextWrapping="NoWrap"/>
                     </Button>
-                    <Button Width="78" Style="{StaticResource DangerButtonStyle}" Command="{Binding StopCommand}">
+                    <Button Width="84" Command="{Binding StopCommand}">
+                      <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource DangerButtonStyle}">
+                          <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                              <Setter Property="Background" Value="{StaticResource Hub7SuccessBrush}"/>
+                              <Setter Property="BorderBrush" Value="#A6FFF3"/>
+                            </DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </Button.Style>
                       <TextBlock Text="■ Стоп"/>
                     </Button>
                   </DockPanel>
