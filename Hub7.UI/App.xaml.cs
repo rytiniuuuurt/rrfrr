@@ -79,13 +79,32 @@ namespace Hub7.UI
                 ContextMenu = new ContextMenu(new[]
                 {
                     new MenuItem("Открыть", OnOpen),
-                    new MenuItem("История буфера", OnClipboardMissing),
-                    new MenuItem("Музыка", OnMusicMissing),
+                    new MenuItem("История буфера", OnOpenClipboard),
+                    new MenuItem("Музыка", new[]
+                    {
+                        new MenuItem("Открыть плеер", OnOpenMusic),
+                        new MenuItem("Пауза/воспроизведение", OnMusicMissing)
+                    }),
+                    new MenuItem("VPN", OnOpenVpn),
+                    new MenuItem("Minecraft", OnOpenMinecraft),
+                    new MenuItem("Плагины", OnOpenPlugins),
+                    new MenuItem("-"),
                     new MenuItem("Открыть папку логов", OnOpenLogs),
+                    new MenuItem("Открыть папку VPN", OnOpenVpnFolder),
+                    new MenuItem("Открыть папку бэкапов MC", OnOpenMcBackupsFolder),
+                    new MenuItem("Открыть папку плагинов", OnOpenPluginsFolder),
                     new MenuItem("Выход", OnExit)
                 })
             };
             notifyIcon.DoubleClick += OnOpen;
+        }
+
+        private void ShowBalloon(string title, string text)
+        {
+            if (notifyIcon != null)
+            {
+                notifyIcon.ShowBalloonTip(3000, title, text, ToolTipIcon.Info);
+            }
         }
 
         private static System.Drawing.Icon CreateTrayIcon(Color statusColor)
@@ -245,9 +264,44 @@ namespace Hub7.UI
             logger.Warn("Окно истории буфера ещё не реализовано.");
         }
 
+        private void OnOpenClipboard(object sender, EventArgs e)
+        {
+            ClipboardWindow window = new ClipboardWindow();
+            window.Owner = mainWindow;
+            window.Show();
+        }
+
         private void OnMusicMissing(object sender, EventArgs e)
         {
             logger.Warn("Музыкальный плеер ещё не реализован.");
+        }
+
+        private void OnOpenMusic(object sender, EventArgs e)
+        {
+            MusicWindow window = new MusicWindow();
+            window.Owner = mainWindow;
+            window.Show();
+        }
+
+        private void OnOpenVpn(object sender, EventArgs e)
+        {
+            VpnWindow window = new VpnWindow();
+            window.Owner = mainWindow;
+            window.Show();
+        }
+
+        private void OnOpenMinecraft(object sender, EventArgs e)
+        {
+            MinecraftWindow window = new MinecraftWindow(new ConfigService(new NullLogger()).Load());
+            window.Owner = mainWindow;
+            window.Show();
+        }
+
+        private void OnOpenPlugins(object sender, EventArgs e)
+        {
+            PluginsWindow window = new PluginsWindow();
+            window.Owner = mainWindow;
+            window.Show();
         }
 
         private void OnOpenLogs(object sender, EventArgs e)
@@ -259,5 +313,18 @@ namespace Hub7.UI
             System.IO.Directory.CreateDirectory(directory);
             System.Diagnostics.Process.Start("explorer.exe", "\"" + directory + "\"");
         }
+
+        private void OpenAppDataFolder(string name)
+        {
+            string directory = System.IO.Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                "Hub7", name);
+            System.IO.Directory.CreateDirectory(directory);
+            System.Diagnostics.Process.Start("explorer.exe", "\"" + directory + "\"");
+        }
+
+        private void OnOpenVpnFolder(object sender, EventArgs e) { OpenAppDataFolder("vpn"); }
+        private void OnOpenMcBackupsFolder(object sender, EventArgs e) { OpenAppDataFolder("mc-backups"); }
+        private void OnOpenPluginsFolder(object sender, EventArgs e) { OpenAppDataFolder("plugins"); }
     }
 }
