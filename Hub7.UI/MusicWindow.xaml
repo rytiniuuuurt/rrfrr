@@ -11,12 +11,13 @@
         <RowDefinition Height="48"/><RowDefinition Height="*"/><RowDefinition Height="58"/>
       </Grid.RowDefinitions>
       <Border Grid.Row="0" CornerRadius="16,16,0,0" Background="#CC20242A" BorderBrush="#33FFFFFF" BorderThickness="0,0,0,1">
-        <DockPanel>
-          <StackPanel DockPanel.Dock="Left" Margin="16,5,0,5">
+        <Grid>
+          <StackPanel Margin="16,5,48,5" HorizontalAlignment="Left">
             <TextBlock Text="Музыка" FontSize="16" FontWeight="SemiBold"/><TextBlock Text="Локальная библиотека" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
           </StackPanel>
-          <Button DockPanel.Dock="Right" Width="46" Height="46" Content="×" ToolTip="Закрыть" Style="{StaticResource DangerButtonStyle}" Click="CloseClick"/>
-        </DockPanel>
+          <Button Width="46" Height="46" Margin="0,1,1,1" HorizontalAlignment="Right" VerticalAlignment="Top"
+                  Content="×" ToolTip="Закрыть" Style="{StaticResource DangerButtonStyle}" Click="CloseClick"/>
+        </Grid>
       </Border>
       <Grid Grid.Row="1" Margin="12">
         <Grid.ColumnDefinitions><ColumnDefinition Width="1.35*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -34,18 +35,13 @@
             <Grid>
               <Grid.RowDefinitions><RowDefinition Height="28"/><RowDefinition Height="*"/></Grid.RowDefinitions>
               <Grid Grid.Row="0" Margin="8,0">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="96"/></Grid.ColumnDefinitions>
                 <TextBlock Text="Название" Foreground="{StaticResource Hub7SecondaryTextBrush}"/><TextBlock Grid.Column="1" Text="Исполнитель" Foreground="{StaticResource Hub7SecondaryTextBrush}"/><TextBlock Grid.Column="2" Text="Длительность" Foreground="{StaticResource Hub7SecondaryTextBrush}" HorizontalAlignment="Right"/>
               </Grid>
               <ListBox x:Name="TracksList" Grid.Row="1" Background="#B91B1E23" BorderBrush="#343A40" SelectionChanged="TrackSelected"/>
-              <Border x:Name="EmptyLibraryText" Grid.Row="1" Margin="28" CornerRadius="12"
+              <Border x:Name="EmptyLibraryText" Grid.Row="1" CornerRadius="10"
                       BorderBrush="{StaticResource Hub7GlassBorderBrush}" BorderThickness="1"
-                      Background="#B91B1E23">
-                <Border.Resources>
-                  <Style TargetType="Border">
-                    <Setter Property="BorderBrush" Value="{StaticResource Hub7GlassBorderBrush}"/>
-                  </Style>
-                </Border.Resources>
+                      Background="#401B1E23">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                   <TextBlock Text="♫" FontSize="34" HorizontalAlignment="Center" Margin="0,0,0,8"/>
                   <TextBlock Text="Библиотека пуста. Перетащите аудиофайлы сюда&#x0a;или нажмите «Добавить файлы»"
