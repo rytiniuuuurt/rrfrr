@@ -140,11 +140,38 @@
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
               <DataTemplate>
-                <Border Margin="0,0,8,0" Padding="12,5" CornerRadius="18"
-                        Background="{StaticResource Hub7PanelBrush}"
-                        BorderBrush="{StaticResource Hub7GlassBorderBrush}" BorderThickness="1">
-                  <TextBlock Text="{Binding Name}" FontSize="12"/>
-                </Border>
+                <Button Margin="0,0,8,0" Padding="12,5"
+                        Style="{StaticResource SecondaryButtonStyle}" ToolTip="{Binding Hotkey}">
+                  <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                      <Border x:Name="Chip" CornerRadius="18" Padding="12,5"
+                              Background="{StaticResource Hub7SecondaryGlassBrush}"
+                              BorderBrush="{StaticResource Hub7GlassBorderBrush}" BorderThickness="1"
+                              Effect="{StaticResource Hub7GlassShadow}" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><ScaleTransform ScaleX="1" ScaleY="1"/></Border.RenderTransform>
+                        <Grid ClipToBounds="True">
+                          <Canvas x:Name="RippleCanvas" IsHitTestVisible="False"/>
+                          <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="7" Height="7" Margin="0,0,7,0" Fill="{StaticResource Hub7AccentBrush}"/>
+                            <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding Hotkey}" Margin="8,0,0,0" FontFamily="Consolas"
+                                       FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+                          </StackPanel>
+                        </Grid>
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                          <Setter TargetName="Chip" Property="BorderBrush" Value="{StaticResource Hub7GlassHoverBorderBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                          <Setter TargetName="Chip" Property="RenderTransform">
+                            <Setter.Value><ScaleTransform ScaleX="0.98" ScaleY="0.98"/></Setter.Value>
+                          </Setter>
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Button.Template>
+                </Button>
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
@@ -172,7 +199,7 @@
         </Border>
         <TextBlock DockPanel.Dock="Top" Margin="8,8,8,4" Text="ПРИЛОЖЕНИЯ"
                    FontSize="12" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
-        <ItemsControl ItemsSource="{Binding Tiles}" HorizontalAlignment="Center" MaxWidth="720">
+        <ItemsControl ItemsSource="{Binding Tiles}" HorizontalAlignment="Center" MaxWidth="960">
           <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate>
               <WrapPanel HorizontalAlignment="Center"/>
@@ -180,7 +207,7 @@
           </ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate>
-              <Border Style="{StaticResource TileStyle}">
+              <Border x:Name="TileRoot" Style="{StaticResource TileStyle}">
                 <Grid>
                   <Grid.RowDefinitions>
                     <RowDefinition Height="56"/>
@@ -191,24 +218,82 @@
                     <ColumnDefinition Width="56"/>
                     <ColumnDefinition Width="*"/>
                   </Grid.ColumnDefinitions>
-                  <Image Grid.Row="0" Grid.Column="0" Width="48" Height="48" Source="{Binding Icon}"/>
+                  <Image x:Name="AppIcon" Grid.Row="0" Grid.Column="0" Width="48" Height="48" Source="{Binding Icon}"
+                         RenderTransformOrigin="0.5,0.5">
+                    <Image.RenderTransform><ScaleTransform ScaleX="1" ScaleY="1"/></Image.RenderTransform>
+                    <Image.Style>
+                      <Style TargetType="Image">
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                            <Setter Property="Effect">
+                              <Setter.Value><DropShadowEffect BlurRadius="10" ShadowDepth="0" Opacity="0.45" Color="#4EC9B0"/></Setter.Value>
+                            </Setter>
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </Image.Style>
+                  </Image>
                   <TextBlock Grid.Row="0" Grid.Column="1" Margin="8,4" FontSize="16"
                              Text="{Binding Name}" TextWrapping="Wrap"/>
                   <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,8"
                               Orientation="Horizontal" VerticalAlignment="Center">
-                    <Ellipse Width="8" Height="8" Margin="0,0,6,0"
-                             Fill="{StaticResource Hub7SuccessBrush}"/>
+                    <Ellipse x:Name="StatusDot" Width="9" Height="9" Margin="0,0,7,0"
+                             Fill="{StaticResource Hub7SecondaryTextBrush}">
+                      <Ellipse.Effect><DropShadowEffect BlurRadius="0" ShadowDepth="0" Opacity="0" Color="#4EC9B0"/></Ellipse.Effect>
+                      <Ellipse.Style>
+                        <Style TargetType="Ellipse">
+                          <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                              <Setter Property="Fill" Value="{StaticResource Hub7SuccessBrush}"/>
+                              <Setter Property="Effect">
+                                <Setter.Value><DropShadowEffect BlurRadius="8" ShadowDepth="0" Opacity="0.65" Color="#4EC9B0"/></Setter.Value>
+                              </Setter>
+                            </DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </Ellipse.Style>
+                    </Ellipse>
                     <TextBlock Foreground="{StaticResource Hub7SecondaryTextBrush}"
                                Text="{Binding StatusText}"/>
                   </StackPanel>
                   <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal"
                               HorizontalAlignment="Right">
-                    <Button Width="95" Margin="0,0,6,0" Content="Запустить"
-                            Style="{StaticResource PrimaryButtonStyle}" Command="{Binding StartCommand}"/>
-                    <Button Width="95" Content="Остановить"
-                            Style="{StaticResource SecondaryButtonStyle}" Command="{Binding StopCommand}"/>
+                    <Button Width="105" Margin="0,0,6,0" Style="{StaticResource PrimaryButtonStyle}"
+                            Command="{Binding StartCommand}" ToolTip="Запустить приложение">
+                      <StackPanel Orientation="Horizontal"><Path Width="12" Height="12" Margin="0,0,5,0" Data="{StaticResource Hub7IconPlay}" Fill="{StaticResource Hub7TextBrush}"/><TextBlock Text="Запустить"/></StackPanel>
+                    </Button>
+                    <Button Width="105" Style="{StaticResource DangerButtonStyle}"
+                            Command="{Binding StopCommand}" ToolTip="Остановить приложение">
+                      <StackPanel Orientation="Horizontal"><Path Width="12" Height="12" Margin="0,0,5,0" Data="{StaticResource Hub7IconStop}" Fill="{StaticResource Hub7TextBrush}"/><TextBlock Text="Остановить"/></StackPanel>
+                    </Button>
                   </StackPanel>
                 </Grid>
+                <Border.Triggers>
+                  <EventTrigger RoutedEvent="Border.MouseEnter">
+                    <BeginStoryboard>
+                      <Storyboard>
+                        <DoubleAnimation Storyboard.TargetName="AppIcon"
+                                         Storyboard.TargetProperty="(Image.RenderTransform).(ScaleTransform.ScaleX)"
+                                         To="1.05" Duration="0:0:0.15"/>
+                        <DoubleAnimation Storyboard.TargetName="AppIcon"
+                                         Storyboard.TargetProperty="(Image.RenderTransform).(ScaleTransform.ScaleY)"
+                                         To="1.05" Duration="0:0:0.15"/>
+                      </Storyboard>
+                    </BeginStoryboard>
+                  </EventTrigger>
+                  <EventTrigger RoutedEvent="Border.MouseLeave">
+                    <BeginStoryboard>
+                      <Storyboard>
+                        <DoubleAnimation Storyboard.TargetName="AppIcon"
+                                         Storyboard.TargetProperty="(Image.RenderTransform).(ScaleTransform.ScaleX)"
+                                         To="1" Duration="0:0:0.15"/>
+                        <DoubleAnimation Storyboard.TargetName="AppIcon"
+                                         Storyboard.TargetProperty="(Image.RenderTransform).(ScaleTransform.ScaleY)"
+                                         To="1" Duration="0:0:0.15"/>
+                      </Storyboard>
+                    </BeginStoryboard>
+                  </EventTrigger>
+                </Border.Triggers>
               </Border>
             </DataTemplate>
           </ItemsControl.ItemTemplate>
