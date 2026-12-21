@@ -203,7 +203,7 @@ namespace Hub7.UI
                     : null;
                 if (vpn == null)
                 {
-                    VpnStatusButton.Content = "VPN: нет конфигурации";
+                    VpnStatusText.Text = "VPN: нет конфигурации";
                     OpenVpnClick(this, new RoutedEventArgs());
                     return;
                 }
@@ -211,13 +211,13 @@ namespace Hub7.UI
                 VpnStatus status = vpnProvider.Status == VpnStatus.Connected
                     ? await vpnProvider.DisconnectAsync(vpn.Name)
                     : await vpnProvider.ConnectAsync(vpn.Path);
-                VpnStatusButton.Content = status == VpnStatus.Connected
+                VpnStatusText.Text = status == VpnStatus.Connected
                     ? "VPN: подключён (" + vpn.Name + ")"
                     : status == VpnStatus.Error ? "VPN: ошибка" : "VPN: выключен";
             }
             catch (Exception exception)
             {
-                VpnStatusButton.Content = "VPN: ошибка";
+                VpnStatusText.Text = "VPN: ошибка";
                 System.Diagnostics.Trace.WriteLine(exception.ToString());
             }
         }
