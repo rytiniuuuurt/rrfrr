@@ -10,6 +10,7 @@ using Hub7.Core.Abstractions;
 using Hub7.Core.Models;
 using Hub7.Core.Services;
 using Hub7.UI.ViewModels;
+using Hub7.Integrations.Everything;
 
 namespace Hub7.UI
 {
@@ -18,6 +19,8 @@ namespace Hub7.UI
         private NotifyIcon notifyIcon;
         private MainViewModel mainViewModel;
         private MainWindow mainWindow;
+        private SearchWindow searchWindow;
+        private SearchService searchService;
         private Mutex instanceMutex;
         private FileLogger logger;
 
@@ -52,6 +55,15 @@ namespace Hub7.UI
             IProcessService processService = new ProcessService(coreLogger);
             IconService iconService = new IconService();
             mainViewModel = new MainViewModel(config, processService, iconService);
+            ISearchProvider[] providers =
+            {
+                new FilesProvider(),
+                new AppsProvider(config, processService),
+                new ModesProvider(config),
+                new CommandsProvider(),
+                new SnippetsProvider(config)
+            };
+            searchService = new SearchService(providers);
 
             mainWindow = new MainWindow();
             mainWindow.DataContext = mainViewModel;
@@ -114,6 +126,11 @@ namespace Hub7.UI
             {
                 logger.Warn("Не удалось зарегистрировать хоткей Ctrl+Alt+0.");
             }
+            if (parser.TryParse("Ctrl+Space", out modifiers, out key) &&
+                !RegisterHotKey(source.Handle, 7002, modifiers, key))
+            {
+                logger.Warn("Не удалось зарегистрировать хоткей Ctrl+Space.");
+            }
         }
 
         private IntPtr MainWindowHook(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
@@ -129,6 +146,24 @@ namespace Hub7.UI
                 {
                     mainWindow.Show();
                     mainWindow.Activate();
+                }
+                handled = true;
+            }
+            else if (msg == wmHotkey && wParam.ToInt32() == 7002)
+            {
+                if (searchWindow == null)
+                {
+                    searchWindow = new SearchWindow(searchService);
+                    searchWindow.Owner = mainWindow;
+                }
+                if (searchWindow.IsVisible)
+                {
+                    searchWindow.Hide();
+                }
+                else
+                {
+                    searchWindow.Show();
+                    searchWindow.Activate();
                 }
                 handled = true;
             }

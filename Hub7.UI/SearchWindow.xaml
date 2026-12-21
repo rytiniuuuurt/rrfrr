@@ -6,8 +6,24 @@
         Style="{StaticResource Hub7WindowStyle}">
   <Border Margin="12" Style="{StaticResource GlassCardStyle}">
     <DockPanel Margin="12">
-      <TextBox x:Name="QueryBox" DockPanel.Dock="Top" TextChanged="QueryChanged"
-               FontSize="18" Padding="12,8"/>
+      <Grid DockPanel.Dock="Top">
+        <TextBox x:Name="QueryBox" TextChanged="QueryChanged"
+                 FontSize="18" Padding="12,8"/>
+        <TextBlock IsHitTestVisible="False" Margin="16,0,0,0"
+                   VerticalAlignment="Center" Foreground="{StaticResource Hub7SecondaryTextBrush}"
+                   Text="Поиск файлов, приложений, команд…">
+          <TextBlock.Style>
+            <Style TargetType="TextBlock">
+              <Setter Property="Visibility" Value="Collapsed"/>
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Text, ElementName=QueryBox}" Value="">
+                  <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </TextBlock.Style>
+        </TextBlock>
+      </Grid>
       <TextBlock DockPanel.Dock="Bottom" Margin="0,8"
                  Foreground="{StaticResource Hub7SecondaryTextBrush}"
                  Text="Enter — выполнить · Esc — закрыть"/>

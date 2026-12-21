@@ -6,6 +6,15 @@ using System.Threading.Tasks;
 
 namespace Hub7.Core.Services
 {
+    public enum SearchResultKind
+    {
+        File,
+        App,
+        Command,
+        Snippet,
+        Mode
+    }
+
     public interface ISearchProvider
     {
         string Name { get; }
@@ -18,6 +27,7 @@ namespace Hub7.Core.Services
         public string Title { get; set; }
         public string Subtitle { get; set; }
         public string Kind { get; set; }
+        public SearchResultKind ResultKind { get; set; }
         public double Score { get; set; }
         public Action Action { get; set; }
     }
