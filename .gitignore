@@ -1,0 +1,8 @@
+[Bb]in/
+[Oo]bj/
+*.user
+--main/
+--main.zip
+*.zip
+!Hub7-release-win7.zip
+.vs/
