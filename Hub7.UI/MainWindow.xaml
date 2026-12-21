@@ -22,6 +22,7 @@
       <Setter Property="Padding" Value="12"/>
       <Setter Property="Width" Value="220"/>
       <Setter Property="Height" Value="150"/>
+      <Setter Property="CornerRadius" Value="12"/>
     </Style>
   </Window.Resources>
 
@@ -43,6 +44,18 @@
                   Style="{StaticResource GhostButtonStyle}" Command="{Binding RefreshCommand}"/>
           <Button Height="38" Padding="10,0" Content="Редактировать режимы"
                   Style="{StaticResource GhostButtonStyle}" Click="EditModesClick"/>
+          <Button Height="38" Padding="10,0" Content="Поиск"
+                  Style="{StaticResource GhostButtonStyle}" Click="OpenSearchClick"/>
+          <Button Height="38" Padding="10,0" Content="Буфер"
+                  Style="{StaticResource GhostButtonStyle}" Click="OpenClipboardClick"/>
+          <Button Height="38" Padding="10,0" Content="VPN"
+                  Style="{StaticResource GhostButtonStyle}" Click="OpenVpnClick"/>
+          <Button Height="38" Padding="10,0" Content="Музыка"
+                  Style="{StaticResource GhostButtonStyle}" Click="OpenMusicClick"/>
+          <Button Height="38" Padding="10,0" Content="Minecraft"
+                  Style="{StaticResource GhostButtonStyle}" Click="OpenMinecraftClick"/>
+          <Button Height="38" Padding="10,0" Content="Плагины"
+                  Style="{StaticResource GhostButtonStyle}" Click="OpenPluginsClick"/>
           <Button Width="46" Height="38" Content="—" ToolTip="Свернуть"
                   Style="{StaticResource GhostButtonStyle}" Click="MinimizeClick"/>
           <Button Width="46" Height="38" Content="□" ToolTip="Развернуть"

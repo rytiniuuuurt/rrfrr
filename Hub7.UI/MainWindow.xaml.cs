@@ -7,6 +7,8 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using Hub7.UI.ViewModels;
+using Hub7.Core.Abstractions;
+using Hub7.Core.Services;
 
 namespace Hub7.UI
 {
@@ -172,6 +174,37 @@ namespace Hub7.UI
                 MessageBox.Show("Не удалось открыть редактор режимов: " + exception.Message,
                     "Hub7", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        private void OpenSearchClick(object sender, RoutedEventArgs e)
+        {
+            new SearchWindow(new SearchService(new ISearchProvider[0])).Show();
+        }
+
+        private void OpenClipboardClick(object sender, RoutedEventArgs e)
+        {
+            new ClipboardWindow().Show();
+        }
+
+        private void OpenVpnClick(object sender, RoutedEventArgs e)
+        {
+            new VpnWindow().Show();
+        }
+
+        private void OpenMusicClick(object sender, RoutedEventArgs e)
+        {
+            new MusicWindow().Show();
+        }
+
+        private void OpenMinecraftClick(object sender, RoutedEventArgs e)
+        {
+            MainViewModel viewModel = DataContext as MainViewModel;
+            new MinecraftWindow(viewModel != null ? viewModel.Config : null).Show();
+        }
+
+        private void OpenPluginsClick(object sender, RoutedEventArgs e)
+        {
+            new PluginsWindow().Show();
         }
 
         private void ToggleMaximize()
