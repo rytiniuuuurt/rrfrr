@@ -9,7 +9,7 @@
       <ColumnDefinition Width="280"/>
       <ColumnDefinition Width="*"/>
     </Grid.ColumnDefinitions>
-    <Border Grid.Column="0" Margin="12" CornerRadius="14" Style="{StaticResource GlassCardStyle}">
+    <Border Grid.Column="0" Margin="12" CornerRadius="16" Style="{StaticResource GlassCardStyle}">
       <DockPanel>
         <TextBlock DockPanel.Dock="Top" Margin="12" FontSize="18" Text="Режимы"/>
         <StackPanel DockPanel.Dock="Bottom" Margin="12" Orientation="Horizontal">
@@ -31,7 +31,7 @@
         </ListBox>
       </DockPanel>
     </Border>
-    <Border Grid.Column="1" Margin="0,12,12,12" CornerRadius="14" Style="{StaticResource GlassCardStyle}">
+    <Border Grid.Column="1" Margin="0,12,12,12" CornerRadius="16" Style="{StaticResource GlassCardStyle}">
       <DockPanel Margin="16">
         <TextBlock DockPanel.Dock="Top" FontSize="18" Text="Параметры режима"/>
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">

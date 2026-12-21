@@ -4,12 +4,21 @@
         Title="История буфера" Width="620" Height="460"
         WindowStartupLocation="CenterScreen" WindowStyle="None"
         Style="{StaticResource Hub7WindowStyle}">
-  <Border Margin="12" CornerRadius="14" Style="{StaticResource GlassCardStyle}">
+  <Border Margin="12" CornerRadius="16" Style="{StaticResource GlassCardStyle}">
     <DockPanel Margin="12">
+      <TextBlock DockPanel.Dock="Top" Text="История буфера" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,8"/>
       <TextBox x:Name="SearchBox" DockPanel.Dock="Top" Tag="Поиск в буфере"
                TextChanged="SearchChanged"/>
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,8,0,0">
+        <Border Padding="10,4" Margin="0,0,6,0" CornerRadius="18" Background="{StaticResource Hub7AccentBrush}">
+          <TextBlock Text="Все" FontSize="12"/>
+        </Border>
+        <Border Style="{StaticResource ModeChipStyle}" Margin="0,0,6,0"><TextBlock Text="Текст" FontSize="12"/></Border>
+        <Border Style="{StaticResource ModeChipStyle}" Margin="0,0,6,0"><TextBlock Text="Код" FontSize="12"/></Border>
+        <Border Style="{StaticResource ModeChipStyle}"><TextBlock Text="Ссылки" FontSize="12"/></Border>
+      </StackPanel>
       <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
-        <Button Content="Закрыть" Style="{StaticResource SecondaryButtonStyle}"
+        <Button Content="× Закрыть" Style="{StaticResource SecondaryButtonStyle}"
                 Click="CloseClick"/>
       </StackPanel>
       <ListBox x:Name="EntriesList" Margin="0,12"/>
