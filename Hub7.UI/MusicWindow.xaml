@@ -38,7 +38,21 @@
                 <TextBlock Text="Название" Foreground="{StaticResource Hub7SecondaryTextBrush}"/><TextBlock Grid.Column="1" Text="Исполнитель" Foreground="{StaticResource Hub7SecondaryTextBrush}"/><TextBlock Grid.Column="2" Text="Длительность" Foreground="{StaticResource Hub7SecondaryTextBrush}" HorizontalAlignment="Right"/>
               </Grid>
               <ListBox x:Name="TracksList" Grid.Row="1" Background="#B91B1E23" BorderBrush="#343A40" SelectionChanged="TrackSelected"/>
-              <TextBlock x:Name="EmptyLibraryText" Grid.Row="1" Text="♫&#x0a;Библиотека пуста. Перетащите аудиофайлы сюда&#x0a;или нажмите «Добавить файлы»" TextAlignment="Center" TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+              <Border x:Name="EmptyLibraryText" Grid.Row="1" Margin="28" CornerRadius="12"
+                      BorderBrush="{StaticResource Hub7GlassBorderBrush}" BorderThickness="1"
+                      Background="#B91B1E23">
+                <Border.Resources>
+                  <Style TargetType="Border">
+                    <Setter Property="BorderBrush" Value="{StaticResource Hub7GlassBorderBrush}"/>
+                  </Style>
+                </Border.Resources>
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <TextBlock Text="♫" FontSize="34" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                  <TextBlock Text="Библиотека пуста. Перетащите аудиофайлы сюда&#x0a;или нажмите «Добавить файлы»"
+                             TextAlignment="Center" TextWrapping="Wrap"
+                             Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+                </StackPanel>
+              </Border>
             </Grid>
           </DockPanel>
         </Border>
