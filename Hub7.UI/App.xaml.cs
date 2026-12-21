@@ -163,6 +163,16 @@ namespace Hub7.UI
             {
                 logger.Warn("Не удалось зарегистрировать хоткей Ctrl+Alt+V.");
             }
+
+            for (int i = 1; i <= 6; i++)
+            {
+                int id = 7100 + i;
+                if (parser.TryParse("Ctrl+Alt+" + i, out modifiers, out key) &&
+                    !RegisterHotKey(source.Handle, id, modifiers, key))
+                {
+                    logger.Warn("Не удалось зарегистрировать хоткей Ctrl+Alt+" + i + ".");
+                }
+            }
         }
 
         private IntPtr MainWindowHook(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
@@ -206,6 +216,19 @@ namespace Hub7.UI
                 window.Show();
                 window.Activate();
                 handled = true;
+            }
+            else if (msg == wmHotkey)
+            {
+                int hotkeyId = wParam.ToInt32();
+                if (hotkeyId >= 7101 && hotkeyId <= 7106)
+                {
+                    int modeIndex = hotkeyId - 7101;
+                    if (mainViewModel != null && modeIndex < mainViewModel.Modes.Count)
+                    {
+                        mainViewModel.ActivateModeByIndex(modeIndex);
+                    }
+                    handled = true;
+                }
             }
             return IntPtr.Zero;
         }

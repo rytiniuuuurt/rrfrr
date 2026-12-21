@@ -160,28 +160,34 @@
         </Ellipse>
       </Canvas>
       <DockPanel Margin="18,10">
-        <TextBlock DockPanel.Dock="Top" Margin="8,2,8,4" Text="РЕЖИМЫ"
-                   FontSize="12" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+        <TextBlock DockPanel.Dock="Top" Margin="4,2,8,4" Text="РЕЖИМЫ"
+                   FontSize="11" FontFamily="Segoe UI" Foreground="#9AA3AD"/>
         <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding Modes}" Margin="8,0,8,10">
           <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate>
-              <Button Margin="0,0,7,0" Padding="10,5"
+              <Button Height="34" Margin="0,0,12,0" Padding="12,5"
                       Command="{Binding DataContext.ActivateModeCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                       CommandParameter="{Binding}">
                 <Button.Style>
                   <Style TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+                    <Setter Property="Background" Value="#CC252A31"/>
+                    <Setter Property="BorderBrush" Value="#33FFFFFF"/>
+                    <Setter Property="BorderThickness" Value="1"/>
+                    <Setter Property="Foreground" Value="#E6E9EF"/>
                     <Style.Triggers>
                       <DataTrigger Binding="{Binding IsActive}" Value="True">
-                        <Setter Property="Background" Value="{Binding AccentBrush}"/>
-                        <Setter Property="BorderBrush" Value="#88FFFFFF"/>
+                        <Setter Property="Background" Value="#33007ACC"/>
+                        <Setter Property="BorderBrush" Value="#007ACC"/>
+                        <Setter Property="BorderThickness" Value="2"/>
                       </DataTrigger>
                     </Style.Triggers>
                   </Style>
                 </Button.Style>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                  <Ellipse Width="7" Height="7" Margin="0,0,7,0" Fill="{Binding AccentBrush}"/>
-                  <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                  <Border Width="16" Height="16" Margin="0,0,7,0" CornerRadius="4"
+                          Background="{Binding AccentBrush}" Opacity="0.9"/>
+                  <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"/>
                   <TextBlock Text=" · " Margin="3,0" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
                   <TextBlock Text="{Binding Hotkey}" FontFamily="Consolas" FontSize="11"
                              Foreground="{StaticResource Hub7SecondaryTextBrush}"/>

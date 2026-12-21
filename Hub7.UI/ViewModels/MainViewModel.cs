@@ -152,6 +152,14 @@ namespace Hub7.UI.ViewModels
             SelectedMode = mode;
         }
 
+        public void ActivateModeByIndex(int index)
+        {
+            if (index >= 0 && index < Modes.Count)
+            {
+                ActivateMode(Modes[index]);
+            }
+        }
+
         private void OnRefreshTick(object sender, EventArgs e)
         {
             Refresh();
