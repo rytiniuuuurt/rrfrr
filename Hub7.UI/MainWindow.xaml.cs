@@ -9,6 +9,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using System.Windows.Interop;
 using System.Runtime.InteropServices;
+using System.Windows.Media;
 using Hub7.UI.ViewModels;
 using Hub7.Core.Abstractions;
 using Hub7.Core.Services;
@@ -383,7 +384,7 @@ namespace Hub7.UI
                     : null;
                 if (vpn == null)
                 {
-                    VpnStatusText.Text = "VPN: нет конфигурации";
+                    SetVpnStatus("VPN: нет конфигурации", false);
                     OpenVpnClick(this, new RoutedEventArgs());
                     return;
                 }
@@ -391,15 +392,31 @@ namespace Hub7.UI
                 VpnStatus status = vpnProvider.Status == VpnStatus.Connected
                     ? await vpnProvider.DisconnectAsync(vpn.Name)
                     : await vpnProvider.ConnectAsync(vpn.Path);
-                VpnStatusText.Text = status == VpnStatus.Connected
-                    ? "VPN: подключён (" + vpn.Name + ")"
-                    : status == VpnStatus.Error ? "VPN: ошибка" : "VPN: выключен";
+                SetVpnStatus(
+                    status == VpnStatus.Connected
+                        ? "VPN: подключён (" + vpn.Name + ")"
+                        : status == VpnStatus.Error ? "VPN: ошибка" : "VPN: выключен",
+                    status == VpnStatus.Connected);
             }
             catch (Exception exception)
             {
-                VpnStatusText.Text = "VPN: ошибка";
+                SetVpnStatus("VPN: ошибка", false);
                 System.Diagnostics.Trace.WriteLine(exception.ToString());
             }
+        }
+
+        private void SetVpnStatus(string text, bool enabled)
+        {
+            VpnStatusText.Text = text;
+            VpnToggleThumb.Margin = enabled
+                ? new Thickness(15, 1, 1, 1)
+                : new Thickness(2, 1, 14, 1);
+            VpnToggleThumb.Fill = enabled
+                ? new SolidColorBrush(Color.FromRgb(78, 201, 176))
+                : new SolidColorBrush(Color.FromRgb(154, 163, 173));
+            VpnToggleTrack.Background = enabled
+                ? new SolidColorBrush(Color.FromArgb(180, 0, 122, 204))
+                : new SolidColorBrush(Color.FromArgb(128, 37, 42, 49));
         }
 
         private static Window FindWindow(Type windowType)
