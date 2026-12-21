@@ -329,7 +329,7 @@
       <DockPanel Margin="12,0">
         <TextBlock VerticalAlignment="Center" FontSize="11"
                    Foreground="{StaticResource Hub7SecondaryTextBrush}"
-                   Text="Hub7 v1.4.2 · Логи: %APPDATA%\Hub7\logs"/>
+                   Text="Hub7 v1.4.2 · Логи: %APPDATA%\Hub7\logs · VPN: Отключен · Музыка: стоп · 0 приложений активны"/>
         <Button DockPanel.Dock="Left" Margin="16,2,0,2" Height="24" Padding="8,2"
                 Style="{StaticResource SecondaryButtonStyle}" Click="VpnToggleClick" ToolTip="Переключить VPN">
           <StackPanel Orientation="Horizontal">
@@ -343,7 +343,7 @@
                    Text="♫ Музыка: стоп"/>
         <Border DockPanel.Dock="Right" Padding="8,2" Margin="8,3" CornerRadius="12"
                 Background="{StaticResource Hub7SecondaryGlassBrush}" BorderBrush="{StaticResource Hub7GlassBorderBrush}" BorderThickness="1">
-          <TextBlock Text="Hub7  ·  v1.0" FontSize="11"/>
+          <TextBlock Text="Hub7  ·  v1.4.2" FontSize="11"/>
         </Border>
       </DockPanel>
     </Border>

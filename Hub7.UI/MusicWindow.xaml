@@ -107,8 +107,8 @@
       </Grid>
       <Border Grid.Row="2" Margin="12,0,12,12" CornerRadius="14" Style="{StaticResource GlassCardStyle}">
         <DockPanel Margin="12,0">
-          <TextBlock x:Name="StatusText" DockPanel.Dock="Left" VerticalAlignment="Center" Text="Треков: 0 · Сейчас играет: нет"/>
-          <TextBlock DockPanel.Dock="Left" Margin="16,0" VerticalAlignment="Center" Foreground="{StaticResource Hub7SecondaryTextBrush}" Text="MP3 · WAV · M4A"/>
+          <TextBlock x:Name="StatusText" DockPanel.Dock="Left" VerticalAlignment="Center" Text="Всего треков: 0 · Сейчас играет: нет · Повтор: Все · Шаффл: Выкл · Очередь: 0"/>
+          <TextBlock DockPanel.Dock="Left" Margin="16,0" VerticalAlignment="Center" Foreground="{StaticResource Hub7SecondaryTextBrush}" Text="Поддержка: MP3 · FLAC · WAV · OGG"/>
           <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
             <Button Content="↻ Повтор" Style="{StaticResource SecondaryButtonStyle}" Click="RepeatClick"/>
             <Button Content="⤨ Шаффл" Margin="8,0" Style="{StaticResource SecondaryButtonStyle}" Click="ShuffleClick"/>

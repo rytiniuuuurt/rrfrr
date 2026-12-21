@@ -22,11 +22,11 @@
           <DockPanel>
             <TextBlock DockPanel.Dock="Top" Margin="12" FontSize="18" Text="Режимы (Workspaces)"/>
             <TextBox DockPanel.Dock="Top" Margin="12,0" Tag="Поиск режимов"/>
+            <Button DockPanel.Dock="Top" Margin="12,8,12,0" Content="+ Создать режим"
+                    Style="{StaticResource PrimaryButtonStyle}" Command="{Binding AddModeCommand}"/>
         <StackPanel DockPanel.Dock="Bottom" Margin="12" Orientation="Horizontal">
-          <Button Content="+ Добавить" Width="115" Style="{StaticResource PrimaryButtonStyle}"
-                  Command="{Binding AddModeCommand}"/>
-          <Button Content="Удалить" Width="115" Margin="8,0,0,0"
-                  Style="{StaticResource DangerButtonStyle}" Command="{Binding RemoveModeCommand}"/>
+          <Button Content="Удалить режим" Width="130" Style="{StaticResource DangerButtonStyle}"
+                  Command="{Binding RemoveModeCommand}"/>
         </StackPanel>
             <ListBox Margin="12" ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode}">
           <ListBox.ItemTemplate>
@@ -45,16 +45,22 @@
       <DockPanel Margin="16">
         <TextBlock DockPanel.Dock="Top" FontSize="18" Text="Параметры режима"/>
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
-          <Button Content="Сохранить" Width="120" Style="{StaticResource PrimaryButtonStyle}"
+          <Button Content="Сохранить изменения" Width="160" Style="{StaticResource PrimaryButtonStyle}"
                   Click="SaveClick"/>
           <Button Content="Отмена" Width="120" Margin="8,0,0,0"
                   Style="{StaticResource SecondaryButtonStyle}" Click="CancelClick"/>
+          <Button Content="Удалить режим" Width="120" Margin="8,0,0,0"
+                  Style="{StaticResource DangerButtonStyle}" Command="{Binding RemoveModeCommand}"/>
         </StackPanel>
         <StackPanel Margin="0,16">
           <TextBlock Text="Название режима"/>
           <TextBox Text="{Binding ModeName, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
           <TextBlock Text="Глобальный хоткей"/>
-          <TextBox Text="{Binding Hotkey, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
+          <DockPanel Margin="0,4,0,12">
+            <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="⌨ Записать хоткей"
+                    Style="{StaticResource SecondaryButtonStyle}"/>
+            <TextBox FontFamily="Consolas" Text="{Binding Hotkey, UpdateSourceTrigger=PropertyChanged}"/>
+          </DockPanel>
           <TextBlock Text="AccentColor"/>
           <TextBox Text="{Binding AccentColor, UpdateSourceTrigger=PropertyChanged}" Margin="0,4"/>
           <StackPanel Orientation="Horizontal" Margin="0,8">
@@ -66,7 +72,19 @@
             <Border Width="30" Height="30" CornerRadius="8" Background="#F44747"/>
           </StackPanel>
           <TextBlock Text="Действия при активации" FontWeight="SemiBold" Margin="0,8,0,4"/>
-          <Border Height="180" CornerRadius="10" BorderBrush="#343A40" BorderThickness="1" Background="#B91B1E23"/>
+          <Border Height="180" CornerRadius="10" BorderBrush="#343A40" BorderThickness="1" Background="#B91B1E23">
+            <Grid Margin="8">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120"/><ColumnDefinition Width="*"/><ColumnDefinition Width="130"/><ColumnDefinition Width="100"/><ColumnDefinition Width="70"/>
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions><RowDefinition Height="24"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+              <TextBlock Text="Тип" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+              <TextBlock Grid.Column="1" Text="Цель / Путь" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+              <TextBlock Grid.Column="2" Text="Команда" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+              <TextBlock Grid.Column="3" Text="Аргументы" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+              <TextBlock Grid.Column="4" Text="Удалить" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+            </Grid>
+          </Border>
           <Button Content="+ Добавить действие" HorizontalAlignment="Left" Margin="0,8"
                   Style="{StaticResource SecondaryButtonStyle}"/>
         </StackPanel>

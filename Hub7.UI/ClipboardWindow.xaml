@@ -30,7 +30,7 @@
       <Border DockPanel.Dock="Bottom" Margin="0,8,0,0" CornerRadius="12" Background="#CC20242A" Padding="12,6">
         <DockPanel>
           <TextBlock Text="Очистка по лимиту (30 дней)" DockPanel.Dock="Right"/>
-          <TextBlock Text="Всего записей: 128 · Закреплено: 5 · Текст: 84 · Код: 18"
+          <TextBlock Text="Всего записей: 128 · Закреплено: 5 · Текст: 84 · Код: 18 · Изображения: 12 · Память буфера: 14.2 MB"
                      Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
         </DockPanel>
       </Border>

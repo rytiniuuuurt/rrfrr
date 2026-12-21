@@ -6,13 +6,17 @@
   <Border Margin="10" CornerRadius="16" Style="{StaticResource GlassCardStyle}">
     <DockPanel>
       <Border DockPanel.Dock="Top" CornerRadius="16,16,0,0" Background="#CC20242A" Padding="16,10">
-        <StackPanel>
-          <TextBlock Text="Hub7 — VPN-клиент (WireGuard / OpenVPN)" FontSize="20" FontWeight="SemiBold"/>
-          <TextBlock Text="Управление защищёнными туннелями и конфигурациями" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
-        </StackPanel>
+        <Grid>
+          <StackPanel Margin="0,0,48,0">
+            <TextBlock Text="Hub7 — VPN-клиент (WireGuard / OpenVPN)" FontSize="20" FontWeight="SemiBold"/>
+            <TextBlock Text="Управление защищёнными туннелями и конфигурациями" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+          </StackPanel>
+          <Button Width="46" Height="46" HorizontalAlignment="Right" VerticalAlignment="Top"
+                  Content="×" Style="{StaticResource DangerButtonStyle}" Click="CloseClick"/>
+        </Grid>
       </Border>
       <Border DockPanel.Dock="Bottom" Margin="12,6,12,12" CornerRadius="12" Background="#CC20242A" Padding="12,6">
-        <TextBlock x:Name="StatusText" Text="VPN статус: готов · Автоподключение при запуске: Вкл"/>
+        <TextBlock x:Name="StatusText" Text="VPN статус: готов · Скорость: 0 Mbps · Пинг: — · Автоподключение при запуске: Вкл"/>
       </Border>
       <Grid Margin="12,10">
         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>

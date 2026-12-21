@@ -21,12 +21,12 @@
       </Border>
       <Border Grid.Row="1" Margin="12,10,12,6" CornerRadius="14" Style="{StaticResource GlassCardStyle}">
         <DockPanel Margin="8">
-          <TextBox x:Name="PluginSearchBox" Width="220" DockPanel.Dock="Right" Tag="⌕ Поиск плагинов"
+          <TextBox x:Name="PluginSearchBox" Width="220" DockPanel.Dock="Right" Tag="Поиск по установленным плагинам..."
                    TextChanged="PluginSearchChanged"/>
           <StackPanel Orientation="Horizontal">
-            <Button Content="⟳ Перезагрузить все" Style="{StaticResource SecondaryButtonStyle}" Click="ReloadClick"/>
-            <Button Content="📁 Папка" Margin="8,0,0,0" Style="{StaticResource SecondaryButtonStyle}" Click="OpenFolderClick"/>
-            <Button Content="+ Установить dll/zip" Margin="8,0,0,0" Style="{StaticResource PrimaryButtonStyle}" Click="InstallClick"/>
+            <Button Content="⟳ Перезагрузить все плагины" Style="{StaticResource PrimaryButtonStyle}" Click="ReloadClick"/>
+            <Button Content="📁 Открыть папку плагинов" Margin="8,0,0,0" Style="{StaticResource SecondaryButtonStyle}" Click="OpenFolderClick"/>
+            <Button Content="+ Установить плагин (dll / zip)" Margin="8,0,0,0" Style="{StaticResource SecondaryButtonStyle}" Click="InstallClick"/>
           </StackPanel>
         </DockPanel>
       </Border>
@@ -37,14 +37,18 @@
               <Border Margin="2" Padding="12" CornerRadius="12"
                       Background="#CC252A31" BorderBrush="#33FFFFFF" BorderThickness="1">
                 <DockPanel>
-                  <Button DockPanel.Dock="Right" Content="Удалить" Style="{StaticResource DangerButtonStyle}"/>
+                  <Button DockPanel.Dock="Right" Content="Выключить / Удалить" Style="{StaticResource DangerButtonStyle}"/>
                   <Button DockPanel.Dock="Right" Margin="8,0" Content="Настройки" Style="{StaticResource SecondaryButtonStyle}"/>
+                  <Border DockPanel.Dock="Right" Margin="8,0" Padding="8,3" CornerRadius="12" Background="#CC16453A">
+                    <TextBlock Text="Активен" FontSize="11" Foreground="#4EC9B0"/>
+                  </Border>
+                  <CheckBox DockPanel.Dock="Right" Margin="8,0" IsChecked="True" Content="Вкл"/>
                   <Border DockPanel.Dock="Left" Width="38" Height="38" Margin="0,0,12,0" CornerRadius="10" Background="#CC007ACC">
                     <TextBlock Text="⌘" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                   </Border>
                   <StackPanel>
                     <TextBlock Text="{Binding}" FontWeight="SemiBold"/>
-                    <TextBlock Text="Плагин Hub7 · Активен" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+                    <TextBlock Text="Плагин Hub7 · Автор: Hub7 Team · v1.4.2" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
                   </StackPanel>
                 </DockPanel>
               </Border>
@@ -55,7 +59,7 @@
       <Border Grid.Row="3" Background="#CC20242A" BorderBrush="#343A40" BorderThickness="0,1,0,0">
         <TextBlock x:Name="PluginStatus" Margin="12,0" VerticalAlignment="Center" FontSize="11"
                    Foreground="{StaticResource Hub7SecondaryTextBrush}"
-                   Text="Плагинов установлено 0 · Активно 0 · API 1.0 · Память"/>
+                   Text="Плагинов установлено: 0 · Активно: 0 · Отключено: 0 · Версия API: Hub7.PluginBase v1.4.2 · Загрузка памяти: 0 MB"/>
       </Border>
     </Grid>
   </Border>
