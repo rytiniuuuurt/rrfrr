@@ -114,10 +114,26 @@
           <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate>
-              <Button Margin="0,0,7,0" Padding="12,6" Style="{StaticResource SecondaryButtonStyle}"
+              <Button Margin="0,0,7,0" Padding="10,5"
                       Command="{Binding DataContext.ActivateModeCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                       CommandParameter="{Binding}">
-                <StackPanel Orientation="Horizontal"><Ellipse Width="7" Height="7" Margin="0,0,7,0" Fill="{Binding AccentBrush}"/><TextBlock Text="{Binding Name}" FontWeight="SemiBold"/><TextBlock Text="{Binding Hotkey}" Margin="7,0,0,0" Foreground="{StaticResource Hub7SecondaryTextBrush}"/></StackPanel>
+                <Button.Style>
+                  <Style TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding IsActive}" Value="True">
+                        <Setter Property="Background" Value="{Binding AccentBrush}"/>
+                        <Setter Property="BorderBrush" Value="#88FFFFFF"/>
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </Button.Style>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <Ellipse Width="7" Height="7" Margin="0,0,7,0" Fill="{Binding AccentBrush}"/>
+                  <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                  <TextBlock Text=" · " Margin="3,0" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+                  <TextBlock Text="{Binding Hotkey}" FontFamily="Consolas" FontSize="11"
+                             Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+                </StackPanel>
               </Button>
             </DataTemplate>
           </ItemsControl.ItemTemplate>

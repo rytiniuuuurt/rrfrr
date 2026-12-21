@@ -33,6 +33,8 @@ namespace Hub7.UI.ViewModels
             this.processService = processService ?? throw new ArgumentNullException("processService");
             this.iconService = iconService ?? throw new ArgumentNullException("iconService");
 
+            EnsureDefaultModes(this.config);
+
             Tiles = new ObservableCollection<AppTileViewModel>();
             Modes = new ObservableCollection<ModeViewModel>();
             RefreshCommand = new RelayCommand(_ => Refresh());
@@ -56,6 +58,41 @@ namespace Hub7.UI.ViewModels
                 Interval = TimeSpan.FromSeconds(2)
             };
             refreshTimer.Tick += OnRefreshTick;
+        }
+
+        private static void EnsureDefaultModes(Hub7Config config)
+        {
+            if (config == null)
+            {
+                return;
+            }
+            if (config.Modes == null)
+            {
+                config.Modes = new System.Collections.Generic.List<Mode>();
+            }
+
+            string[] names = { "Играть", "Работа", "Разработка", "Медиа", "Отдых", "Без тишины" };
+            for (int i = 0; i < names.Length; i++)
+            {
+                bool exists = false;
+                foreach (Mode mode in config.Modes)
+                {
+                    if (mode != null && string.Equals(mode.Name, names[i], StringComparison.OrdinalIgnoreCase))
+                    {
+                        exists = true;
+                        break;
+                    }
+                }
+                if (!exists)
+                {
+                    config.Modes.Add(new Mode
+                    {
+                        Id = "mode-" + (i + 1),
+                        Name = names[i],
+                        Hotkey = "Ctrl+Alt+" + (i + 1)
+                    });
+                }
+            }
         }
 
         /// <summary>Плитки приложений.</summary>

@@ -275,6 +275,17 @@ namespace Hub7.Core.Services
             });
 
             config.Modes.Add(playMode);
+
+            string[] defaultModeNames = { "Работа", "Разработка", "Медиа", "Отдых", "Без тишины" };
+            for (int i = 0; i < defaultModeNames.Length; i++)
+            {
+                config.Modes.Add(new Mode
+                {
+                    Id = "mode-" + (i + 2),
+                    Name = defaultModeNames[i],
+                    Hotkey = "Ctrl+Alt+" + (i + 2)
+                });
+            }
             return config;
         }
 
