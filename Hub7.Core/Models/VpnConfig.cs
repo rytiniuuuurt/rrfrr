@@ -21,5 +21,20 @@ namespace Hub7.Core.Models
         /// <summary>Путь к конфигурации или исполняемому файлу.</summary>
         [DataMember]
         public string Path { get; set; }
+
+        [DataMember]
+        public string InterfaceAddress { get; set; }
+
+        [DataMember]
+        public string Dns { get; set; }
+
+        [DataMember]
+        public string Endpoint { get; set; }
+
+        [DataMember]
+        public string AllowedIPs { get; set; }
+
+        [DataMember]
+        public string PublicKey { get; set; }
     }
 }
