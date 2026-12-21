@@ -1,7 +1,7 @@
 <Window x:Class="Hub7.UI.MusicWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Музыка" Width="1100" Height="700" AllowDrop="True"
+        Title="Музыка" Width="1280" Height="720" AllowDrop="True"
         WindowStartupLocation="CenterScreen" WindowStyle="None" Opacity="0"
         Style="{StaticResource Hub7WindowStyle}"
         DragOver="MusicDragOver" Drop="MusicDrop">
@@ -39,7 +39,22 @@
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="96"/></Grid.ColumnDefinitions>
                 <TextBlock Text="Название" Foreground="{StaticResource Hub7SecondaryTextBrush}"/><TextBlock Grid.Column="1" Text="Исполнитель" Foreground="{StaticResource Hub7SecondaryTextBrush}"/><TextBlock Grid.Column="2" Text="Длительность" Foreground="{StaticResource Hub7SecondaryTextBrush}" HorizontalAlignment="Right"/>
               </Grid>
-              <ListBox x:Name="TracksList" Grid.Row="1" Background="#B91B1E23" BorderBrush="#343A40" SelectionChanged="TrackSelected"/>
+              <ListBox x:Name="TracksList" Grid.Row="1" Background="#B91B1E23" BorderBrush="#343A40" SelectionChanged="TrackSelected">
+                <ListBox.ItemTemplate>
+                  <DataTemplate>
+                    <Grid Margin="2">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="110"/>
+                        <ColumnDefinition Width="96"/>
+                      </Grid.ColumnDefinitions>
+                      <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis"/>
+                      <TextBlock Grid.Column="1" Text="C418" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+                      <TextBlock Grid.Column="2" Text="--:--" FontFamily="Consolas" HorizontalAlignment="Right"/>
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
               <Border x:Name="EmptyLibraryText" Grid.Row="1" CornerRadius="10"
                       BorderBrush="{StaticResource Hub7GlassBorderBrush}" BorderThickness="1"
                       Background="#251B1E23">

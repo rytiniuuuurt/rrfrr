@@ -1,7 +1,7 @@
 <Window x:Class="Hub7.UI.ModeEditorWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Редактор режимов" Width="760" Height="520"
+        Title="Редактор режимов" Width="1120" Height="720"
         WindowStartupLocation="CenterOwner" WindowStyle="None"
         Style="{StaticResource Hub7WindowStyle}">
   <Grid>
