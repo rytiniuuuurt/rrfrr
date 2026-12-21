@@ -409,14 +409,14 @@ namespace Hub7.UI
         {
             VpnStatusText.Text = text;
             VpnToggleThumb.Margin = enabled
-                ? new Thickness(15, 1, 1, 1)
-                : new Thickness(2, 1, 14, 1);
+                ? new Thickness(18, 1, 2, 1)
+                : new Thickness(2, 1, 18, 1);
             VpnToggleThumb.Fill = enabled
-                ? new SolidColorBrush(Color.FromRgb(78, 201, 176))
-                : new SolidColorBrush(Color.FromRgb(154, 163, 173));
+                ? Brushes.White
+                : Brushes.White;
             VpnToggleTrack.Background = enabled
-                ? new SolidColorBrush(Color.FromArgb(180, 0, 122, 204))
-                : new SolidColorBrush(Color.FromArgb(128, 37, 42, 49));
+                ? new SolidColorBrush(Color.FromRgb(0, 122, 204))
+                : new SolidColorBrush(Color.FromRgb(58, 65, 74));
         }
 
         private static Window FindWindow(Type windowType)
