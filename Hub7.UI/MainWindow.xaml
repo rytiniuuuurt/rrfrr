@@ -30,6 +30,7 @@
     <Grid.RowDefinitions>
       <RowDefinition Height="38"/>
       <RowDefinition Height="*"/>
+    <RowDefinition Height="28"/>
     </Grid.RowDefinitions>
 
     <Border Grid.Row="0" Background="#20242A" MouseLeftButtonDown="TitleBarMouseLeftButtonDown">
@@ -98,8 +99,37 @@
                Fill="#007ACC" HorizontalAlignment="Left" VerticalAlignment="Top"
                Margin="-120,-120,0,0"/>
       <DockPanel Margin="8">
-        <TextBlock DockPanel.Dock="Top" Margin="16,12" Text="Приложения"
-                   FontSize="22"/>
+        <StackPanel DockPanel.Dock="Top" Margin="8,8,8,0">
+          <TextBlock Text="РЕЖИМЫ" FontSize="12" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+          <ItemsControl ItemsSource="{Binding Config.Modes}" Margin="0,6,0,8">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Margin="0,0,8,0" Padding="12,5" CornerRadius="16"
+                        Background="{StaticResource Hub7PanelBrush}"
+                        BorderBrush="{StaticResource Hub7GlassBorderBrush}" BorderThickness="1">
+                  <TextBlock Text="{Binding Name}" FontSize="12"/>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+        <Border DockPanel.Dock="Bottom" Margin="8,6,8,8" Height="64"
+                Style="{StaticResource GlassCardStyle}" Padding="12">
+          <DockPanel>
+            <Ellipse Width="40" Height="40" Fill="{StaticResource Hub7ElevatedBrush}" DockPanel.Dock="Left"/>
+            <StackPanel Margin="10,0" VerticalAlignment="Center">
+              <TextBlock Text="Сейчас играет" FontSize="12" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+              <TextBlock Text="Нет воспроизведения" FontSize="14"/>
+            </StackPanel>
+            <Button DockPanel.Dock="Right" Content="Открыть плеер" Style="{StaticResource PrimaryButtonStyle}"
+                    VerticalAlignment="Center" Click="OpenMusicClick"/>
+          </DockPanel>
+        </Border>
+        <TextBlock DockPanel.Dock="Top" Margin="8,8,8,4" Text="ПРИЛОЖЕНИЯ"
+                   FontSize="12" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
         <ItemsControl ItemsSource="{Binding Tiles}">
           <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate>
@@ -143,5 +173,14 @@
         </ItemsControl>
       </DockPanel>
     </Grid>
+    <Border Grid.Row="2" Background="#20242A" BorderBrush="{StaticResource Hub7BorderBrush}" BorderThickness="0,1,0,0">
+      <DockPanel Margin="12,0">
+        <TextBlock VerticalAlignment="Center" FontSize="11"
+                   Foreground="{StaticResource Hub7SecondaryTextBrush}"
+                   Text="Hub7 · Логи: %APPDATA%\Hub7\logs"/>
+        <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="11"
+                   Foreground="{StaticResource Hub7SecondaryTextBrush}" Text="Музыка: стоп"/>
+      </DockPanel>
+    </Border>
   </Grid>
 </Window>
