@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Музыка" Width="980" Height="620" AllowDrop="True"
         WindowStartupLocation="CenterScreen" WindowStyle="None"
+        Opacity="0"
         Style="{StaticResource Hub7WindowStyle}"
         DragOver="MusicDragOver" Drop="MusicDrop">
   <Grid>

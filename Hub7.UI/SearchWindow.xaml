@@ -3,8 +3,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Поиск" Width="680" Height="420" Topmost="True"
         WindowStartupLocation="CenterScreen" WindowStyle="None"
+        Opacity="0"
         Style="{StaticResource Hub7WindowStyle}">
-  <Border Margin="12" Style="{StaticResource GlassCardStyle}">
+  <Border Margin="12" CornerRadius="14" Style="{StaticResource GlassCardStyle}">
     <DockPanel Margin="12">
       <Grid DockPanel.Dock="Top">
         <TextBox x:Name="QueryBox" TextChanged="QueryChanged"

@@ -7,6 +7,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
+using System.Windows.Media.Animation;
 using Hub7.Core.Services;
 using Microsoft.Win32;
 
@@ -26,10 +27,17 @@ namespace Hub7.UI
         public MusicWindow()
         {
             InitializeComponent();
+            Loaded += MusicWindowLoaded;
             player.MediaEnded += PlayerMediaEnded;
             timer.Interval = TimeSpan.FromMilliseconds(250);
             timer.Tick += TimerTick;
             timer.Start();
+        }
+
+        private void MusicWindowLoaded(object sender, RoutedEventArgs e)
+        {
+            BeginAnimation(OpacityProperty,
+                new DoubleAnimation(0, 1, new Duration(TimeSpan.FromMilliseconds(150))));
         }
 
         private void AddFilesClick(object sender, RoutedEventArgs e)

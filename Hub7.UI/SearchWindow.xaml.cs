@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media.Animation;
 using Hub7.Core.Services;
 
 namespace Hub7.UI
@@ -18,6 +19,13 @@ namespace Hub7.UI
         {
             InitializeComponent();
             this.searchService = searchService ?? new SearchService(new ISearchProvider[0]);
+            Loaded += SearchWindowLoaded;
+        }
+
+        private void SearchWindowLoaded(object sender, RoutedEventArgs e)
+        {
+            BeginAnimation(OpacityProperty,
+                new DoubleAnimation(0, 1, new Duration(TimeSpan.FromMilliseconds(150))));
         }
 
         private void QueryChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)

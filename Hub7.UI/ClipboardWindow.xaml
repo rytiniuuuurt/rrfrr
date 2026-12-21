@@ -4,7 +4,7 @@
         Title="История буфера" Width="620" Height="460"
         WindowStartupLocation="CenterScreen" WindowStyle="None"
         Style="{StaticResource Hub7WindowStyle}">
-  <Border Margin="12" Style="{StaticResource GlassCardStyle}">
+  <Border Margin="12" CornerRadius="14" Style="{StaticResource GlassCardStyle}">
     <DockPanel Margin="12">
       <TextBox x:Name="SearchBox" DockPanel.Dock="Top" TextChanged="SearchChanged"/>
       <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
