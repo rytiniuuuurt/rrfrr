@@ -2,12 +2,14 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <SolidColorBrush x:Key="Hub7WindowBrush" Color="#1B1E23"/>
   <SolidColorBrush x:Key="Hub7PanelBrush" Color="#252A31"/>
+  <SolidColorBrush x:Key="Hub7ElevatedBrush" Color="#2C323B"/>
   <SolidColorBrush x:Key="Hub7BorderBrush" Color="#343A40"/>
   <SolidColorBrush x:Key="Hub7AccentBrush" Color="#007ACC"/>
   <SolidColorBrush x:Key="Hub7AccentHoverBrush" Color="#1C97EA"/>
   <SolidColorBrush x:Key="Hub7AccentPressedBrush" Color="#005A9E"/>
   <SolidColorBrush x:Key="Hub7TextBrush" Color="#E6E9EF"/>
   <SolidColorBrush x:Key="Hub7SecondaryTextBrush" Color="#9AA3AD"/>
+  <SolidColorBrush x:Key="Hub7DisabledTextBrush" Color="#6B7280"/>
   <SolidColorBrush x:Key="Hub7SuccessBrush" Color="#4EC9B0"/>
   <SolidColorBrush x:Key="Hub7ErrorBrush" Color="#F44747"/>
   <SolidColorBrush x:Key="Hub7WarningBrush" Color="#D7BA7D"/>
@@ -19,9 +21,21 @@
 
   <Style TargetType="TextBlock">
     <Setter Property="Foreground" Value="{StaticResource Hub7TextBrush}"/>
+    <Setter Property="FontFamily" Value="Segoe UI"/>
+    <Setter Property="FontSize" Value="14"/>
   </Style>
 
   <Style TargetType="TextBox">
+    <Setter Property="Background" Value="#CC252A31"/>
+    <Setter Property="Foreground" Value="{StaticResource Hub7TextBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource Hub7BorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="8,5"/>
+    <Setter Property="FontFamily" Value="Segoe UI"/>
+    <Setter Property="FontSize" Value="14"/>
+  </Style>
+
+  <Style TargetType="PasswordBox">
     <Setter Property="Background" Value="#CC252A31"/>
     <Setter Property="Foreground" Value="{StaticResource Hub7TextBrush}"/>
     <Setter Property="BorderBrush" Value="{StaticResource Hub7BorderBrush}"/>
@@ -51,6 +65,16 @@
     </Border>
     <ControlTemplate.Triggers>
       <Trigger Property="IsMouseOver" Value="True">
+        <Trigger.EnterActions>
+          <BeginStoryboard>
+            <Storyboard>
+              <ColorAnimation Duration="0:0:0.15"
+                              Storyboard.TargetName="RootBorder"
+                              Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                              To="#55FFFFFF"/>
+            </Storyboard>
+          </BeginStoryboard>
+        </Trigger.EnterActions>
         <Setter TargetName="RootBorder" Property="BorderBrush" Value="{DynamicResource Hub7AccentHoverBrush}"/>
       </Trigger>
       <Trigger Property="IsPressed" Value="True">
@@ -91,6 +115,12 @@
     <Setter Property="BorderBrush" Value="Transparent"/>
   </Style>
 
+  <Style x:Key="IconButtonStyle" TargetType="Button" BasedOn="{StaticResource GhostButtonStyle}">
+    <Setter Property="Width" Value="32"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="Padding" Value="4"/>
+  </Style>
+
   <Style x:Key="GlassCardStyle" TargetType="Border">
     <Setter Property="Background" Value="#CC252A31"/>
     <Setter Property="BorderBrush" Value="#33FFFFFF"/>
@@ -100,5 +130,26 @@
 
   <Style x:Key="ModeChipStyle" TargetType="Border" BasedOn="{StaticResource GlassCardStyle}">
     <Setter Property="Padding" Value="10,5"/>
+  </Style>
+
+  <Style x:Key="StatusDotStyle" TargetType="Ellipse">
+    <Setter Property="Width" Value="8"/>
+    <Setter Property="Height" Value="8"/>
+    <Setter Property="Fill" Value="{StaticResource Hub7SecondaryTextBrush}"/>
+  </Style>
+
+  <Style TargetType="Separator">
+    <Setter Property="Background" Value="{StaticResource Hub7BorderBrush}"/>
+    <Setter Property="Height" Value="1"/>
+  </Style>
+
+  <Style TargetType="ProgressBar">
+    <Setter Property="Height" Value="4"/>
+    <Setter Property="Foreground" Value="{StaticResource Hub7AccentBrush}"/>
+    <Setter Property="Background" Value="{StaticResource Hub7BorderBrush}"/>
+  </Style>
+
+  <Style TargetType="ScrollViewer">
+    <Setter Property="PanningMode" Value="VerticalOnly"/>
   </Style>
 </ResourceDictionary>
