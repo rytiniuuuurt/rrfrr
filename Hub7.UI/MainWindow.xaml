@@ -134,25 +134,37 @@
       <DockPanel Margin="16,8">
         <StackPanel DockPanel.Dock="Top" Margin="8,8,8,0">
           <TextBlock Text="РЕЖИМЫ" FontSize="12" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
-          <ItemsControl ItemsSource="{Binding Config.Modes}" Margin="0,6,0,8">
+          <ItemsControl ItemsSource="{Binding Modes}" Margin="0,6,0,8">
             <ItemsControl.ItemsPanel>
               <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
               <DataTemplate>
                 <Button Margin="0,0,8,0" Padding="12,5"
-                        Style="{StaticResource SecondaryButtonStyle}" ToolTip="{Binding Hotkey}">
+                        Style="{StaticResource SecondaryButtonStyle}" ToolTip="{Binding Hotkey}"
+                        Command="{Binding DataContext.ActivateModeCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                        CommandParameter="{Binding}">
                   <Button.Template>
                     <ControlTemplate TargetType="Button">
                       <Border x:Name="Chip" CornerRadius="18" Padding="12,5"
                               Background="{StaticResource Hub7SecondaryGlassBrush}"
                               BorderBrush="{StaticResource Hub7GlassBorderBrush}" BorderThickness="1"
                               Effect="{StaticResource Hub7GlassShadow}" RenderTransformOrigin="0.5,0.5">
+                        <Border.Style>
+                          <Style TargetType="Border">
+                            <Style.Triggers>
+                              <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                <Setter Property="Background" Value="{Binding AccentBrush}"/>
+                                <Setter Property="BorderBrush" Value="{StaticResource Hub7GlassHoverBorderBrush}"/>
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </Border.Style>
                         <Border.RenderTransform><ScaleTransform ScaleX="1" ScaleY="1"/></Border.RenderTransform>
                         <Grid ClipToBounds="True">
                           <Canvas x:Name="RippleCanvas" IsHitTestVisible="False"/>
                           <StackPanel Orientation="Horizontal">
-                            <Ellipse Width="7" Height="7" Margin="0,0,7,0" Fill="{StaticResource Hub7AccentBrush}"/>
+                            <Ellipse Width="7" Height="7" Margin="0,0,7,0" Fill="{Binding AccentBrush}"/>
                             <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="SemiBold"/>
                             <TextBlock Text="{Binding Hotkey}" Margin="8,0,0,0" FontFamily="Consolas"
                                        FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
@@ -176,22 +188,29 @@
             </ItemsControl.ItemTemplate>
           </ItemsControl>
         </StackPanel>
-        <Border DockPanel.Dock="Bottom" Margin="8,6,8,8" Height="68"
+        <Border DockPanel.Dock="Bottom" Margin="8,6,8,8" Height="92"
                 HorizontalAlignment="Stretch" Style="{StaticResource GlassCardStyle}" Padding="10">
           <DockPanel>
-            <Border Width="44" Height="44" CornerRadius="10" Background="#20242A"
+            <Border Width="56" Height="56" CornerRadius="12" Background="#20242A"
                     BorderBrush="{StaticResource Hub7GlassBorderBrush}" BorderThickness="1"
                     DockPanel.Dock="Left">
               <TextBlock Text="♫" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
-            <StackPanel Margin="10,0" VerticalAlignment="Center" Width="260">
+            <StackPanel Margin="10,0" VerticalAlignment="Center" Width="210">
               <TextBlock Text="Сейчас играет" FontSize="12" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
-              <TextBlock Text="Нет воспроизведения" FontSize="14"/>
+              <TextBlock x:Name="NowPlayingTitle" Text="Нет воспроизведения" FontSize="14"/>
+              <TextBlock x:Name="NowPlayingArtist" Text="Выберите трек" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+              <TextBlock x:Name="NowPlayingTime" Text="00:00 / 00:00" FontFamily="Consolas" FontSize="11"/>
             </StackPanel>
+            <DockPanel Margin="8,0" VerticalAlignment="Center" Width="220">
+              <Slider x:Name="NowPlayingPosition" DockPanel.Dock="Top" Minimum="0" Maximum="100" IsEnabled="False"/>
+              <TextBlock DockPanel.Dock="Left" Text="🔊" VerticalAlignment="Center" Margin="0,0,6,0"/>
+              <Slider x:Name="NowPlayingVolume" Minimum="0" Maximum="100" Value="70" Width="120"/>
+            </DockPanel>
             <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
-              <Button Width="38" Height="38" Content="|◀" Style="{StaticResource IconButtonStyle}" ToolTip="Предыдущий"/>
-              <Button Width="44" Height="44" Margin="4,0" Content="▶" Style="{StaticResource PrimaryButtonStyle}" ToolTip="Воспроизвести"/>
-              <Button Width="38" Height="38" Content="▶|" Style="{StaticResource IconButtonStyle}" ToolTip="Следующий"/>
+              <Button Width="38" Height="38" Style="{StaticResource IconButtonStyle}" ToolTip="Предыдущий"><TextBlock Text="|◀"/></Button>
+              <Button x:Name="NowPlayingPlayButton" Width="44" Height="44" Margin="4,0" Style="{StaticResource PrimaryButtonStyle}" ToolTip="Воспроизвести"><TextBlock Text="▶"/></Button>
+              <Button Width="38" Height="38" Style="{StaticResource IconButtonStyle}" ToolTip="Следующий"><TextBlock Text="▶|"/></Button>
               <Button Margin="8,0,0,0" Padding="10,5" Content="Открыть плеер"
                       Style="{StaticResource SecondaryButtonStyle}" Click="OpenMusicClick"/>
             </StackPanel>
@@ -305,8 +324,21 @@
         <TextBlock VerticalAlignment="Center" FontSize="11"
                    Foreground="{StaticResource Hub7SecondaryTextBrush}"
                    Text="Hub7 · Логи: %APPDATA%\Hub7\logs"/>
-        <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="11"
-                   Foreground="{StaticResource Hub7SecondaryTextBrush}" Text="🛡 VPN: выкл  ·  Музыка: стоп"/>
+        <Button DockPanel.Dock="Left" Margin="16,2,0,2" Height="24" Padding="8,2"
+                Style="{StaticResource SecondaryButtonStyle}" Click="VpnToggleClick" ToolTip="Переключить VPN">
+          <StackPanel Orientation="Horizontal">
+            <Path Width="12" Height="12" Margin="0,0,5,0" Data="{StaticResource Hub7IconVpn}"
+                  Stroke="{StaticResource Hub7TextBrush}" StrokeThickness="1.2"/>
+            <TextBlock Text="VPN: выкл"/>
+          </StackPanel>
+        </Button>
+        <TextBlock x:Name="StatusMusicText" DockPanel.Dock="Left" Margin="12,0,0,0"
+                   VerticalAlignment="Center" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"
+                   Text="♫ Музыка: стоп"/>
+        <Border DockPanel.Dock="Right" Padding="8,2" Margin="8,3" CornerRadius="12"
+                Background="{StaticResource Hub7SecondaryGlassBrush}" BorderBrush="{StaticResource Hub7GlassBorderBrush}" BorderThickness="1">
+          <TextBlock Text="Hub7  ·  v1.0" FontSize="11"/>
+        </Border>
       </DockPanel>
     </Border>
   </Grid>

@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media.Animation;
+using System.Windows.Threading;
 using Hub7.UI.ViewModels;
 using Hub7.Core.Abstractions;
 using Hub7.Core.Services;
@@ -17,6 +18,10 @@ namespace Hub7.UI
     public partial class MainWindow : Window
     {
         private readonly WireGuardVpnProvider vpnProvider = new WireGuardVpnProvider();
+        private readonly DispatcherTimer nowPlayingTimer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(500)
+        };
 
         public MainWindow()
         {
@@ -24,6 +29,8 @@ namespace Hub7.UI
             AutostartService autostart = new AutostartService();
             AutostartCheckBox.IsChecked = autostart.IsEnabled;
             Loaded += MainWindowLoaded;
+            nowPlayingTimer.Tick += NowPlayingTick;
+            nowPlayingTimer.Start();
         }
 
         private void AutostartChanged(object sender, RoutedEventArgs e)
@@ -58,6 +65,44 @@ namespace Hub7.UI
             ambientAnimation.AutoReverse = true;
             ambientAnimation.RepeatBehavior = RepeatBehavior.Forever;
             AmbientOne.BeginAnimation(MarginProperty, ambientAnimation);
+        }
+
+        private void NowPlayingTick(object sender, EventArgs e)
+        {
+            MusicWindow musicWindow = null;
+            foreach (Window window in Application.Current.Windows)
+            {
+                musicWindow = window as MusicWindow;
+                if (musicWindow != null)
+                {
+                    break;
+                }
+            }
+            if (musicWindow == null)
+            {
+                NowPlayingTitle.Text = "Нет воспроизведения";
+                NowPlayingArtist.Text = "Откройте плеер";
+                NowPlayingTime.Text = "00:00 / 00:00";
+                StatusMusicText.Text = "♫ Музыка: стоп";
+                NowPlayingPosition.IsEnabled = false;
+                return;
+            }
+
+            NowPlayingTitle.Text = musicWindow.CurrentTrackTitle;
+            NowPlayingArtist.Text = musicWindow.IsPlaying ? "Воспроизведение" : "Пауза";
+            NowPlayingTime.Text = FormatDuration(musicWindow.PositionSeconds) +
+                                  " / " + FormatDuration(musicWindow.DurationSeconds);
+            NowPlayingPosition.IsEnabled = musicWindow.DurationSeconds > 0;
+            NowPlayingPosition.Maximum = Math.Max(1, musicWindow.DurationSeconds);
+            NowPlayingPosition.Value = Math.Min(NowPlayingPosition.Maximum, musicWindow.PositionSeconds);
+            NowPlayingPlayButton.Content = musicWindow.IsPlaying ? "Ⅱ" : "▶";
+            StatusMusicText.Text = musicWindow.IsPlaying ? "♫ Музыка: играет" : "♫ Музыка: пауза";
+        }
+
+        private static string FormatDuration(double seconds)
+        {
+            int value = (int)Math.Max(0, seconds);
+            return TimeSpan.FromSeconds(value).ToString(@"mm\:ss");
         }
 
         private void TitleBarMouseLeftButtonDown(object sender, MouseButtonEventArgs e)

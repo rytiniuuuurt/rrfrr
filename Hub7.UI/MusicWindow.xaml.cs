@@ -36,6 +36,39 @@ namespace Hub7.UI
             RefreshTracks();
         }
 
+        public bool IsPlaying
+        {
+            get { return isPlaying; }
+        }
+
+        public string CurrentTrackTitle
+        {
+            get
+            {
+                if (TracksList != null && TracksList.SelectedIndex >= 0 &&
+                    TracksList.SelectedIndex < tracks.Count)
+                {
+                    return Path.GetFileNameWithoutExtension(tracks[TracksList.SelectedIndex]);
+                }
+                return "Нет воспроизведения";
+            }
+        }
+
+        public double PositionSeconds
+        {
+            get { return player.Position.TotalSeconds; }
+        }
+
+        public double DurationSeconds
+        {
+            get
+            {
+                return player.NaturalDuration.HasTimeSpan
+                    ? player.NaturalDuration.TimeSpan.TotalSeconds
+                    : 0;
+            }
+        }
+
         private void MusicWindowLoaded(object sender, RoutedEventArgs e)
         {
             BeginAnimation(OpacityProperty,

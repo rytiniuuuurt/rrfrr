@@ -1,6 +1,7 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Threading;
 using Hub7.Core.Abstractions;
 using Hub7.Core.Models;
@@ -15,6 +16,7 @@ namespace Hub7.UI.ViewModels
         private readonly IProcessService processService;
         private readonly IconService iconService;
         private readonly DispatcherTimer refreshTimer;
+        private ModeViewModel selectedMode;
 
         public Hub7Config Config
         {
@@ -32,11 +34,21 @@ namespace Hub7.UI.ViewModels
             this.iconService = iconService ?? throw new ArgumentNullException("iconService");
 
             Tiles = new ObservableCollection<AppTileViewModel>();
+            Modes = new ObservableCollection<ModeViewModel>();
             RefreshCommand = new RelayCommand(_ => Refresh());
+            ActivateModeCommand = new RelayCommand(parameter => ActivateMode(parameter as ModeViewModel));
 
             foreach (AppEntry app in this.config.Apps)
             {
                 Tiles.Add(new AppTileViewModel(app, this.processService, this.iconService));
+            }
+            foreach (Mode mode in this.config.Modes)
+            {
+                Modes.Add(new ModeViewModel(mode));
+            }
+            if (Modes.Count > 0)
+            {
+                ActivateMode(Modes[0]);
             }
 
             refreshTimer = new DispatcherTimer
@@ -48,6 +60,16 @@ namespace Hub7.UI.ViewModels
 
         /// <summary>Плитки приложений.</summary>
         public ObservableCollection<AppTileViewModel> Tiles { get; private set; }
+
+        public ObservableCollection<ModeViewModel> Modes { get; private set; }
+
+        public ModeViewModel SelectedMode
+        {
+            get { return selectedMode; }
+            private set { SetProperty(ref selectedMode, value, "SelectedMode"); }
+        }
+
+        public ICommand ActivateModeCommand { get; private set; }
 
         /// <summary>Команда принудительного обновления.</summary>
         public ICommand RefreshCommand { get; private set; }
@@ -80,9 +102,71 @@ namespace Hub7.UI.ViewModels
             }
         }
 
+        private void ActivateMode(ModeViewModel mode)
+        {
+            if (mode == null)
+            {
+                return;
+            }
+            foreach (ModeViewModel item in Modes)
+            {
+                item.IsActive = ReferenceEquals(item, mode);
+            }
+            SelectedMode = mode;
+        }
+
         private void OnRefreshTick(object sender, EventArgs e)
         {
             Refresh();
+        }
+    }
+
+    public sealed class ModeViewModel : ObservableObject
+    {
+        private readonly Mode mode;
+        private bool isActive;
+
+        public ModeViewModel(Mode mode)
+        {
+            this.mode = mode ?? throw new ArgumentNullException("mode");
+        }
+
+        public Mode Mode
+        {
+            get { return mode; }
+        }
+
+        public string Name
+        {
+            get { return mode.Name; }
+        }
+
+        public string Hotkey
+        {
+            get { return mode.Hotkey; }
+        }
+
+        public Brush AccentBrush
+        {
+            get
+            {
+                try
+                {
+                    object value = ColorConverter.ConvertFromString(
+                        string.IsNullOrEmpty(mode.AccentColor) ? "#007ACC" : mode.AccentColor);
+                    return new SolidColorBrush(value is Color ? (Color)value : Colors.DodgerBlue);
+                }
+                catch
+                {
+                    return new SolidColorBrush(Color.FromRgb(0, 122, 204));
+                }
+            }
+        }
+
+        public bool IsActive
+        {
+            get { return isActive; }
+            set { SetProperty(ref isActive, value, "IsActive"); }
         }
     }
 }
