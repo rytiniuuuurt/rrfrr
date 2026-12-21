@@ -14,10 +14,13 @@
         <Grid>
           <StackPanel Margin="16,6,48,4" HorizontalAlignment="Left">
             <TextBlock Text="Hub7 — Музыкальный плеер" FontSize="16" FontWeight="SemiBold"/>
-            <TextBlock Text="Локальная библиотека" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+            <TextBlock Text="Локальная библиотека и воспроизведение" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
           </StackPanel>
-          <Button Width="46" Height="54" HorizontalAlignment="Right" VerticalAlignment="Top"
-                  Content="×" ToolTip="Закрыть" Style="{StaticResource DangerButtonStyle}" Click="CloseClick"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+            <Button Width="46" Height="54" Content="—" ToolTip="Свернуть" Style="{StaticResource GhostButtonStyle}"/>
+            <Button Width="46" Height="54" Content="□" ToolTip="Развернуть" Style="{StaticResource GhostButtonStyle}"/>
+            <Button Width="46" Height="54" Content="×" ToolTip="Закрыть" Style="{StaticResource DangerButtonStyle}" Click="CloseClick"/>
+          </StackPanel>
         </Grid>
       </Border>
       <Grid Grid.Row="1" Margin="12">
