@@ -7,6 +7,8 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
+using System.Windows.Interop;
+using System.Runtime.InteropServices;
 using Hub7.UI.ViewModels;
 using Hub7.Core.Abstractions;
 using Hub7.Core.Services;
@@ -17,6 +19,18 @@ namespace Hub7.UI
 {
     public partial class MainWindow : Window
     {
+        private const int WM_NCHITTEST = 0x0084;
+        private const int HTCLIENT = 1;
+        private const int HTLEFT = 10;
+        private const int HTRIGHT = 11;
+        private const int HTTOP = 12;
+        private const int HTTOPLEFT = 13;
+        private const int HTTOPRIGHT = 14;
+        private const int HTBOTTOM = 15;
+        private const int HTBOTTOMLEFT = 16;
+        private const int HTBOTTOMRIGHT = 17;
+        private HwndSource hwndSource;
+
         private readonly WireGuardVpnProvider vpnProvider = new WireGuardVpnProvider();
         private readonly DispatcherTimer nowPlayingTimer = new DispatcherTimer
         {
@@ -65,7 +79,71 @@ namespace Hub7.UI
 
         private void MainWindowLoaded(object sender, RoutedEventArgs e)
         {
+            WindowInteropHelper interopHelper = new WindowInteropHelper(this);
+            hwndSource = HwndSource.FromHwnd(interopHelper.Handle);
+            if (hwndSource != null)
+            {
+                hwndSource.AddHook(WindowResizeHook);
+            }
             UpdateEdgeLight();
+        }
+
+        private IntPtr WindowResizeHook(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+        {
+            if (msg != WM_NCHITTEST)
+            {
+                return IntPtr.Zero;
+            }
+
+            Point screenPoint = PointFromScreen(new Point(
+                (short)(lParam.ToInt32() & 0xffff),
+                (short)((lParam.ToInt32() >> 16) & 0xffff)));
+            const double edge = 6;
+            bool left = screenPoint.X <= edge;
+            bool right = screenPoint.X >= ActualWidth - edge;
+            bool top = screenPoint.Y <= edge;
+            bool bottom = screenPoint.Y >= ActualHeight - edge;
+
+            int hitTest;
+            if (left && top)
+            {
+                hitTest = HTTOPLEFT;
+            }
+            else if (right && top)
+            {
+                hitTest = HTTOPRIGHT;
+            }
+            else if (left && bottom)
+            {
+                hitTest = HTBOTTOMLEFT;
+            }
+            else if (right && bottom)
+            {
+                hitTest = HTBOTTOMRIGHT;
+            }
+            else if (left)
+            {
+                hitTest = HTLEFT;
+            }
+            else if (right)
+            {
+                hitTest = HTRIGHT;
+            }
+            else if (top)
+            {
+                hitTest = HTTOP;
+            }
+            else if (bottom)
+            {
+                hitTest = HTBOTTOM;
+            }
+            else
+            {
+                return IntPtr.Zero;
+            }
+
+            handled = true;
+            return new IntPtr(hitTest);
         }
 
         private void EdgeLightTick(object sender, EventArgs e)
