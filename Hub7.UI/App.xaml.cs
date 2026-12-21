@@ -82,6 +82,10 @@ namespace Hub7.UI
                     new MenuItem("Открыть", OnOpen),
                     new MenuItem("Поиск", OnOpenSearch),
                     new MenuItem("История буфера", OnOpenClipboard),
+                    new MenuItem("Режимы", new[]
+                    {
+                        new MenuItem("Редактор режимов", OnOpenModes)
+                    }),
                     new MenuItem("Музыка", new[]
                     {
                         new MenuItem("Открыть плеер", OnOpenMusic),
@@ -300,6 +304,14 @@ namespace Hub7.UI
                 searchWindow.Show();
             }
             searchWindow.Activate();
+        }
+
+        private void OnOpenModes(object sender, EventArgs e)
+        {
+            ModeEditorWindow window = new ModeEditorWindow(
+                mainViewModel != null ? mainViewModel.Config : new ConfigService(new NullLogger()).Load());
+            window.Owner = mainWindow;
+            window.Show();
         }
 
         private void OnToggleNotifications(object sender, EventArgs e)
