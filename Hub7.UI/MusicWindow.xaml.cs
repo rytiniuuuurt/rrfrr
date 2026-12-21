@@ -80,6 +80,15 @@ namespace Hub7.UI
         {
             TracksList.ItemsSource = null;
             TracksList.ItemsSource = tracks.Select(Path.GetFileNameWithoutExtension).ToArray();
+            StatusText.Text = "Треков: " + tracks.Count + " · Сейчас играет: " +
+                              (TracksList.SelectedIndex >= 0 && TracksList.SelectedIndex < tracks.Count
+                                  ? Path.GetFileNameWithoutExtension(tracks[TracksList.SelectedIndex])
+                                  : "нет");
+        }
+
+        private void CloseClick(object sender, RoutedEventArgs e)
+        {
+            Close();
         }
 
         private void MusicSearchChanged(object sender, TextChangedEventArgs e)
