@@ -36,7 +36,7 @@
       </Grid>
       <TextBlock DockPanel.Dock="Bottom" Margin="0,8"
                  Foreground="{StaticResource Hub7SecondaryTextBrush}"
-                 Text="Enter — выполнить · Esc — закрыть"/>
+                 Text="↑↓ — навигация · Enter — открыть / запустить · Esc — закрыть · Ctrl+Tab — фильтры"/>
       <ListBox x:Name="ResultsList" Margin="0,12,0,0" KeyDown="ResultsKeyDown">
         <ListBox.ItemTemplate>
           <DataTemplate>
