@@ -184,6 +184,11 @@ namespace Hub7.UI
             Hide();
         }
 
+        private void HideNowPlayingPanel(object sender, RoutedEventArgs e)
+        {
+            NowPlayingPanel.Visibility = Visibility.Collapsed;
+        }
+
         private void EditModesClick(object sender, RoutedEventArgs e)
         {
             MainViewModel viewModel = DataContext as MainViewModel;

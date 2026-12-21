@@ -120,7 +120,7 @@
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <Border DockPanel.Dock="Bottom" Height="82" Margin="18,12,18,0" CornerRadius="16"
+        <Border x:Name="NowPlayingPanel" DockPanel.Dock="Bottom" Height="82" Margin="18,12,18,0" CornerRadius="16"
                 Background="#55252A31" BorderBrush="#77FFFFFF" BorderThickness="1" Padding="10,6"
                 Effect="{StaticResource Hub7GlassShadow}">
           <Grid>
@@ -128,7 +128,8 @@
             <DockPanel Grid.Row="0">
               <TextBlock Text="Сейчас играет" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
               <Button DockPanel.Dock="Right" Width="22" Height="18" Padding="0"
-                      HorizontalAlignment="Right" Content="×" Style="{StaticResource GhostButtonStyle}" ToolTip="Скрыть панель"/>
+                      HorizontalAlignment="Right" Content="×" Style="{StaticResource GhostButtonStyle}"
+                      ToolTip="Скрыть панель" Click="HideNowPlayingPanel"/>
             </DockPanel>
             <DockPanel Grid.Row="1">
               <Border Width="48" Height="48" CornerRadius="9" Background="#242A35" DockPanel.Dock="Left">
