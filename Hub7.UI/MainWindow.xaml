@@ -280,14 +280,7 @@
         </Border>
         <TextBlock DockPanel.Dock="Top" Margin="8,4,8,4" Text="ПРИЛОЖЕНИЯ"
                    FontSize="12" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,2,8,8"
-                    HorizontalAlignment="Left">
-          <Button Padding="12,6" Style="{StaticResource SecondaryButtonStyle}" Content="+ Добавить приложение"/>
-          <Button Margin="8,0,0,0" Padding="12,6" Style="{StaticResource SecondaryButtonStyle}">
-            <StackPanel Orientation="Horizontal"><Path Width="14" Height="14" Margin="0,0,6,0" Data="{StaticResource Hub7IconRefresh}" Stroke="{StaticResource Hub7TextBrush}" StrokeThickness="1.4"/><TextBlock Text="Обновить"/></StackPanel>
-          </Button>
-        </StackPanel>
-        <ItemsControl ItemsSource="{Binding Tiles}" HorizontalAlignment="Left" HorizontalContentAlignment="Left" MaxWidth="1200">
+        <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding Tiles}" HorizontalAlignment="Left" HorizontalContentAlignment="Left" MaxWidth="1200">
           <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel HorizontalAlignment="Left"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate>
@@ -450,6 +443,14 @@
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,10,8,8"
+                    HorizontalAlignment="Left">
+          <Button Height="32" Padding="12,4" Style="{StaticResource SecondaryButtonStyle}" Content="+ Добавить приложение"/>
+          <Button Height="32" Margin="8,0,0,0" Padding="12,4" Style="{StaticResource SecondaryButtonStyle}"
+                  Command="{Binding RefreshCommand}">
+            <StackPanel Orientation="Horizontal"><Path Width="14" Height="14" Margin="0,0,6,0" Data="{StaticResource Hub7IconRefresh}" Stroke="{StaticResource Hub7TextBrush}" StrokeThickness="1.4"/><TextBlock Text="Обновить"/></StackPanel>
+          </Button>
+        </StackPanel>
       </DockPanel>
     </Grid>
     <Border Grid.Row="2" Background="#E620242A" BorderBrush="{StaticResource Hub7BorderBrush}" BorderThickness="0,1,0,0">
