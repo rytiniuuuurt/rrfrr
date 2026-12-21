@@ -6,7 +6,8 @@
         Style="{StaticResource Hub7WindowStyle}">
   <Border Margin="12" CornerRadius="14" Style="{StaticResource GlassCardStyle}">
     <DockPanel Margin="12">
-      <TextBox x:Name="SearchBox" DockPanel.Dock="Top" TextChanged="SearchChanged"/>
+      <TextBox x:Name="SearchBox" DockPanel.Dock="Top" Tag="Поиск в буфере"
+               TextChanged="SearchChanged"/>
       <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
         <Button Content="Закрыть" Style="{StaticResource SecondaryButtonStyle}"
                 Click="CloseClick"/>
