@@ -41,11 +41,14 @@ namespace Hub7.UI.Behaviors
             {
                 button.Loaded -= ButtonLoaded;
                 button.Loaded += ButtonLoaded;
+                button.IsEnabledChanged -= ButtonIsEnabledChanged;
+                button.IsEnabledChanged += ButtonIsEnabledChanged;
                 Hook(button);
             }
             else
             {
                 button.Loaded -= ButtonLoaded;
+                button.IsEnabledChanged -= ButtonIsEnabledChanged;
                 button.PreviewMouseLeftButtonDown -= ButtonPreviewMouseLeftButtonDown;
             }
         }
@@ -63,6 +66,23 @@ namespace Hub7.UI.Behaviors
             }
             button.PreviewMouseLeftButtonDown -= ButtonPreviewMouseLeftButtonDown;
             button.PreviewMouseLeftButtonDown += ButtonPreviewMouseLeftButtonDown;
+        }
+
+        private static void ButtonIsEnabledChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            Button button = sender as Button;
+            if (button == null)
+            {
+                return;
+            }
+            if (!button.IsEnabled)
+            {
+                button.PreviewMouseLeftButtonDown -= ButtonPreviewMouseLeftButtonDown;
+            }
+            else
+            {
+                Hook(button);
+            }
         }
 
         private static void ButtonPreviewMouseLeftButtonDown(
