@@ -7,13 +7,13 @@
   <Border Margin="10" CornerRadius="16" Style="{StaticResource GlassCardStyle}">
     <Grid>
       <Grid.RowDefinitions>
-        <RowDefinition Height="52"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+        <RowDefinition Height="52"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="34"/>
       </Grid.RowDefinitions>
       <Border Grid.Row="0" CornerRadius="16,16,0,0" Background="#CC20242A" BorderBrush="#33FFFFFF" BorderThickness="0,0,0,1">
         <Grid>
           <StackPanel Margin="16,5,48,5">
-            <TextBlock Text="Minecraft" FontSize="16" FontWeight="SemiBold"/>
-            <TextBlock Text="Профили, сборки и восстановления" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+            <TextBlock Text="Hub7 — Minecraft-менеджер" FontSize="16" FontWeight="SemiBold"/>
+            <TextBlock Text="Управление сборками, профилями, бэкапами и краш-логами" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
           </StackPanel>
           <Button Width="46" Height="46" HorizontalAlignment="Right" VerticalAlignment="Top"
                   Content="×" Style="{StaticResource DangerButtonStyle}" Click="CloseClick"/>
@@ -61,6 +61,11 @@
           </Border>
         </Grid>
       </Grid>
+      <Border Grid.Row="3" Background="#CC20242A" BorderBrush="#343A40" BorderThickness="0,1,0,0">
+        <TextBlock Margin="12,0" VerticalAlignment="Center" FontSize="11"
+                   Foreground="{StaticResource Hub7SecondaryTextBrush}"
+                   Text="Minecraft: готов · Профиль: Surv_1.20.4_Mods · Бэкапов: 12 · Git: main"/>
+      </Border>
     </Grid>
   </Border>
 </Window>
