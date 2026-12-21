@@ -138,8 +138,8 @@
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <Border x:Name="NowPlayingPanel" DockPanel.Dock="Bottom" Height="82" Margin="18,12,18,0" CornerRadius="16"
-                Background="#55252A31" BorderBrush="#77FFFFFF" BorderThickness="1" Padding="10,6"
+        <Border x:Name="NowPlayingPanel" DockPanel.Dock="Bottom" Height="88" Margin="18,12,18,0" CornerRadius="16"
+                Background="#55252A31" BorderBrush="#77FFFFFF" BorderThickness="1" Padding="12,6"
                 Effect="{StaticResource Hub7GlassShadow}">
           <Grid>
             <Grid.RowDefinitions><RowDefinition Height="14"/><RowDefinition Height="*"/></Grid.RowDefinitions>
@@ -150,22 +150,63 @@
                       ToolTip="Скрыть панель" Click="HideNowPlayingPanel"/>
             </DockPanel>
             <DockPanel Grid.Row="1">
-              <Border Width="48" Height="48" CornerRadius="9" Background="#242A35" DockPanel.Dock="Left">
-                <TextBlock Text="♫" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              <Border Width="50" Height="50" CornerRadius="10" DockPanel.Dock="Left"
+                      BorderBrush="#55FFFFFF" BorderThickness="1">
+                <Border.Background>
+                  <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#374B68" Offset="0"/>
+                    <GradientStop Color="#242A35" Offset="0.55"/>
+                    <GradientStop Color="#171A20" Offset="1"/>
+                  </LinearGradientBrush>
+                </Border.Background>
+                <TextBlock Text="♫" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
               </Border>
-              <StackPanel Width="150" Margin="10,0" VerticalAlignment="Center">
+              <StackPanel Width="145" Margin="10,0" VerticalAlignment="Center">
                 <TextBlock x:Name="NowPlayingTitle" Text="Нет воспроизведения" FontSize="14" FontWeight="SemiBold"/>
                 <TextBlock x:Name="NowPlayingArtist" Text="Выберите трек" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
               </StackPanel>
-              <StackPanel Width="120" Margin="4,0" VerticalAlignment="Center">
-                <TextBlock Text="≈ ≋ ≈ ≋ ≋ ≈ ≋ ≋ ≈" FontFamily="Consolas" Foreground="#7A8798" FontSize="11"
-                           TextAlignment="Center" TextTrimming="CharacterEllipsis"/>
+              <StackPanel Width="150" Margin="4,0" VerticalAlignment="Center">
+                <Grid Height="24" Margin="0,0,0,2">
+                  <Rectangle Width="3" Height="8" Fill="#657386" HorizontalAlignment="Left" Margin="3,8,0,0"/>
+                  <Rectangle Width="3" Height="17" Fill="#657386" HorizontalAlignment="Left" Margin="11,3,0,0"/>
+                  <Rectangle Width="3" Height="11" Fill="#657386" HorizontalAlignment="Left" Margin="19,6,0,0"/>
+                  <Rectangle Width="3" Height="20" Fill="#73859B" HorizontalAlignment="Left" Margin="27,2,0,0"/>
+                  <Rectangle Width="3" Height="14" Fill="#657386" HorizontalAlignment="Left" Margin="35,5,0,0"/>
+                  <Rectangle Width="3" Height="22" Fill="#73859B" HorizontalAlignment="Left" Margin="43,1,0,0"/>
+                  <Rectangle Width="3" Height="10" Fill="#657386" HorizontalAlignment="Left" Margin="51,7,0,0"/>
+                  <Rectangle Width="3" Height="18" Fill="#73859B" HorizontalAlignment="Left" Margin="59,3,0,0"/>
+                  <Rectangle Width="3" Height="12" Fill="#657386" HorizontalAlignment="Left" Margin="67,6,0,0"/>
+                  <Rectangle Width="3" Height="20" Fill="#73859B" HorizontalAlignment="Left" Margin="75,2,0,0"/>
+                  <Rectangle Width="3" Height="9" Fill="#657386" HorizontalAlignment="Left" Margin="83,8,0,0"/>
+                  <Rectangle Width="3" Height="16" Fill="#657386" HorizontalAlignment="Left" Margin="91,4,0,0"/>
+                  <Rectangle Width="3" Height="7" Fill="#657386" HorizontalAlignment="Left" Margin="99,9,0,0"/>
+                  <Rectangle Width="3" Height="13" Fill="#657386" HorizontalAlignment="Left" Margin="107,6,0,0"/>
+                  <Rectangle Width="3" Height="21" Fill="#73859B" HorizontalAlignment="Left" Margin="115,2,0,0"/>
+                  <Rectangle Width="3" Height="10" Fill="#657386" HorizontalAlignment="Left" Margin="123,7,0,0"/>
+                  <Rectangle Width="3" Height="15" Fill="#657386" HorizontalAlignment="Left" Margin="131,5,0,0"/>
+                </Grid>
                 <Slider x:Name="NowPlayingPosition" Minimum="0" Maximum="100" IsEnabled="False"/>
               </StackPanel>
               <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
-                <Button Width="34" Height="34" Style="{StaticResource IconButtonStyle}" ToolTip="Предыдущий"><TextBlock Text="⏮"/></Button>
-                <Button x:Name="NowPlayingPlayButton" Width="40" Height="40" Margin="4,0" Style="{StaticResource PrimaryButtonStyle}" ToolTip="Воспроизвести"><TextBlock Text="▶"/></Button>
-                <Button Width="34" Height="34" Style="{StaticResource IconButtonStyle}" ToolTip="Следующий"><TextBlock Text="⏭"/></Button>
+                <Button Width="34" Height="34" Style="{StaticResource IconButtonStyle}" ToolTip="Предыдущий"><TextBlock Text="⏮" FontSize="15"/></Button>
+                <Button x:Name="NowPlayingPlayButton" Width="42" Height="42" Margin="5,0"
+                        Style="{StaticResource GhostButtonStyle}" ToolTip="Воспроизвести">
+                  <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                      <Border x:Name="RoundRoot" Width="42" Height="42" CornerRadius="21"
+                              Background="#AA007ACC" BorderBrush="#77FFFFFF" BorderThickness="1">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                          <Setter TargetName="RoundRoot" Property="Background" Value="#CC1C97EA"/>
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Button.Template>
+                  <TextBlock Text="▶" FontSize="15"/>
+                </Button>
+                <Button Width="34" Height="34" Style="{StaticResource IconButtonStyle}" ToolTip="Следующий"><TextBlock Text="⏭" FontSize="15"/></Button>
               </StackPanel>
               <StackPanel Width="150" Orientation="Horizontal" VerticalAlignment="Center" DockPanel.Dock="Right" Margin="8,0">
                 <TextBlock Text="🔊" Margin="0,0,5,0"/>
@@ -174,7 +215,8 @@
               <TextBlock x:Name="NowPlayingTime" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0"
                          Text="00:00 / 00:00" FontFamily="Consolas" FontSize="11"/>
               <Button Margin="8,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Right"
-                      Content="Открыть плеер" Style="{StaticResource SecondaryButtonStyle}" Click="OpenMusicClick"/>
+                      Padding="14,6" Content="Открыть плеер"
+                      Style="{StaticResource SecondaryButtonStyle}" Click="OpenMusicClick"/>
             </DockPanel>
           </Grid>
         </Border>
