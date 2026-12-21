@@ -1,6 +1,10 @@
 using System;
 using System.Drawing;
+using System.Runtime.InteropServices;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Interop;
 using System.Windows.Forms;
 using Hub7.Core.Abstractions;
 using Hub7.Core.Models;
@@ -14,21 +18,45 @@ namespace Hub7.UI
         private NotifyIcon notifyIcon;
         private MainViewModel mainViewModel;
         private MainWindow mainWindow;
+        private Mutex instanceMutex;
+        private FileLogger logger;
+
+        [DllImport("user32.dll")]
+        private static extern bool RegisterHotKey(IntPtr hWnd, int id, uint fsModifiers, uint vk);
+
+        [DllImport("user32.dll")]
+        private static extern bool UnregisterHotKey(IntPtr hWnd, int id);
 
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
 
-            ILogger logger = new NullLogger();
-            ConfigService configService = new ConfigService(logger);
+            instanceMutex = new Mutex(false, @"Global\Hub7_SingleInstance");
+            bool ownsMutex = instanceMutex.WaitOne(0, false);
+            if (!ownsMutex)
+            {
+                System.Windows.MessageBox.Show("Hub7 уже запущен.", "Hub7",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                Shutdown();
+                return;
+            }
+
+            logger = new FileLogger();
+            DispatcherUnhandledException += AppDispatcherUnhandledException;
+            AppDomain.CurrentDomain.UnhandledException += AppDomainUnhandledException;
+            TaskScheduler.UnobservedTaskException += TaskSchedulerUnobservedTaskException;
+
+            ILogger coreLogger = new NullLogger();
+            ConfigService configService = new ConfigService(coreLogger);
             Hub7Config config = configService.Load();
-            IProcessService processService = new ProcessService(logger);
+            IProcessService processService = new ProcessService(coreLogger);
             IconService iconService = new IconService();
             mainViewModel = new MainViewModel(config, processService, iconService);
 
             mainWindow = new MainWindow();
             mainWindow.DataContext = mainViewModel;
             mainWindow.Show();
+            RegisterMainHotkey();
             mainViewModel.Start();
 
             notifyIcon = new NotifyIcon
@@ -39,9 +67,73 @@ namespace Hub7.UI
                 ContextMenu = new ContextMenu(new[]
                 {
                     new MenuItem("Открыть", OnOpen),
+                    new MenuItem("История буфера", OnClipboardMissing),
+                    new MenuItem("Музыка", OnMusicMissing),
+                    new MenuItem("Открыть папку логов", OnOpenLogs),
                     new MenuItem("Выход", OnExit)
                 })
             };
+        }
+
+        private void RegisterMainHotkey()
+        {
+            HwndSource source = PresentationSource.FromVisual(mainWindow) as HwndSource;
+            if (source == null)
+            {
+                source = HwndSource.FromHwnd(new System.Windows.Interop.WindowInteropHelper(mainWindow).Handle);
+            }
+            if (source == null)
+            {
+                return;
+            }
+            source.AddHook(MainWindowHook);
+            HotkeyParser parser = new HotkeyParser();
+            uint modifiers;
+            uint key;
+            if (parser.TryParse("Ctrl+Alt+0", out modifiers, out key) &&
+                !RegisterHotKey(source.Handle, 7001, modifiers, key))
+            {
+                logger.Warn("Не удалось зарегистрировать хоткей Ctrl+Alt+0.");
+            }
+        }
+
+        private IntPtr MainWindowHook(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+        {
+            const int wmHotkey = 0x0312;
+            if (msg == wmHotkey && wParam.ToInt32() == 7001)
+            {
+                if (mainWindow.IsVisible)
+                {
+                    mainWindow.Hide();
+                }
+                else
+                {
+                    mainWindow.Show();
+                    mainWindow.Activate();
+                }
+                handled = true;
+            }
+            return IntPtr.Zero;
+        }
+
+        private void AppDispatcherUnhandledException(object sender,
+            System.Windows.Threading.DispatcherUnhandledExceptionEventArgs e)
+        {
+            logger.Error(e.Exception.ToString());
+            e.Handled = true;
+        }
+
+        private void AppDomainUnhandledException(object sender, UnhandledExceptionEventArgs e)
+        {
+            Exception exception = e.ExceptionObject as Exception;
+            logger.Error(exception != null ? exception.ToString() : "Неизвестное необработанное исключение.");
+        }
+
+        private void TaskSchedulerUnobservedTaskException(object sender,
+            UnobservedTaskExceptionEventArgs e)
+        {
+            logger.Error(e.Exception.ToString());
+            e.SetObserved();
         }
 
         protected override void OnExit(ExitEventArgs e)
@@ -58,6 +150,11 @@ namespace Hub7.UI
                 notifyIcon = null;
             }
 
+            if (instanceMutex != null)
+            {
+                instanceMutex.Close();
+                instanceMutex = null;
+            }
             base.OnExit(e);
         }
 
@@ -87,6 +184,26 @@ namespace Hub7.UI
         private void OnExit(object sender, EventArgs e)
         {
             Shutdown();
+        }
+
+        private void OnClipboardMissing(object sender, EventArgs e)
+        {
+            logger.Warn("Окно истории буфера ещё не реализовано.");
+        }
+
+        private void OnMusicMissing(object sender, EventArgs e)
+        {
+            logger.Warn("Музыкальный плеер ещё не реализован.");
+        }
+
+        private void OnOpenLogs(object sender, EventArgs e)
+        {
+            string directory = System.IO.Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                "Hub7",
+                "logs");
+            System.IO.Directory.CreateDirectory(directory);
+            System.Diagnostics.Process.Start("explorer.exe", "\"" + directory + "\"");
         }
     }
 }
