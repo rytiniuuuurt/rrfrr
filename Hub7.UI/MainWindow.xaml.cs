@@ -1,16 +1,23 @@
 using System;
 using System.ComponentModel;
+using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media.Animation;
 using Hub7.UI.ViewModels;
 using Hub7.Core.Abstractions;
 using Hub7.Core.Services;
+using Hub7.Core.Models;
+using Hub7.Integrations.Vpn;
 
 namespace Hub7.UI
 {
     public partial class MainWindow : Window
     {
+        private readonly WireGuardVpnProvider vpnProvider = new WireGuardVpnProvider();
+
         public MainWindow()
         {
             InitializeComponent();
@@ -76,9 +83,15 @@ namespace Hub7.UI
 
             try
             {
+                Window existing = FindWindow(typeof(ModeEditorWindow));
+                if (existing != null)
+                {
+                    existing.Activate();
+                    return;
+                }
                 ModeEditorWindow window = new ModeEditorWindow(viewModel.Config);
                 window.Owner = this;
-                window.ShowDialog();
+                window.Show();
             }
             catch (Exception exception)
             {
@@ -90,33 +103,121 @@ namespace Hub7.UI
 
         private void OpenSearchClick(object sender, RoutedEventArgs e)
         {
-            new SearchWindow(new SearchService(new ISearchProvider[0])).Show();
+            SearchWindow existing = FindWindow(typeof(SearchWindow)) as SearchWindow;
+            if (existing != null)
+            {
+                existing.Show();
+                existing.Activate();
+                TextBox queryBox = existing.FindName("QueryBox") as TextBox;
+                if (queryBox != null)
+                {
+                    queryBox.Focus();
+                }
+                return;
+            }
+            SearchWindow window = new SearchWindow(new SearchService(new ISearchProvider[0]));
+            window.Owner = this;
+            window.Show();
         }
 
         private void OpenClipboardClick(object sender, RoutedEventArgs e)
         {
-            new ClipboardWindow().Show();
+            ShowSingle(typeof(ClipboardWindow), () => new ClipboardWindow());
         }
 
         private void OpenVpnClick(object sender, RoutedEventArgs e)
         {
-            new VpnWindow().Show();
+            ShowSingle(typeof(VpnWindow), () => new VpnWindow());
         }
 
         private void OpenMusicClick(object sender, RoutedEventArgs e)
         {
-            new MusicWindow().Show();
+            ShowSingle(typeof(MusicWindow), () => new MusicWindow());
         }
 
         private void OpenMinecraftClick(object sender, RoutedEventArgs e)
         {
             MainViewModel viewModel = DataContext as MainViewModel;
-            new MinecraftWindow(viewModel != null ? viewModel.Config : null).Show();
+            ShowSingle(typeof(MinecraftWindow), () =>
+                new MinecraftWindow(viewModel != null ? viewModel.Config : null));
         }
 
         private void OpenPluginsClick(object sender, RoutedEventArgs e)
         {
-            new PluginsWindow().Show();
+            ShowSingle(typeof(PluginsWindow), () => new PluginsWindow());
+        }
+
+        private void ShowSingle(Type windowType, Func<Window> createWindow)
+        {
+            Window window = null;
+            foreach (Window candidate in Application.Current.Windows)
+            {
+                if (windowType.IsInstanceOfType(candidate))
+                {
+                    window = candidate;
+                    break;
+                }
+            }
+            if (window != null)
+            {
+                if (!window.IsVisible)
+                {
+                    window.Show();
+                }
+                window.Activate();
+                return;
+            }
+            window = createWindow();
+            window.Owner = this;
+            window.Show();
+        }
+
+        private void VpnToggleClick(object sender, RoutedEventArgs e)
+        {
+            Task ignored = ToggleVpnAsync();
+        }
+
+        private async Task ToggleVpnAsync()
+        {
+            try
+            {
+                MainViewModel viewModel = DataContext as MainViewModel;
+                Hub7Config config = viewModel != null ? viewModel.Config : null;
+                VpnConfig vpn = config != null && config.VpnConfigs != null
+                    ? config.VpnConfigs.FirstOrDefault(
+                        item => item != null && !string.IsNullOrWhiteSpace(item.Path))
+                    : null;
+                if (vpn == null)
+                {
+                    VpnStatusButton.Content = "VPN: нет конфигурации";
+                    OpenVpnClick(this, new RoutedEventArgs());
+                    return;
+                }
+
+                VpnStatus status = vpnProvider.Status == VpnStatus.Connected
+                    ? await vpnProvider.DisconnectAsync(vpn.Name)
+                    : await vpnProvider.ConnectAsync(vpn.Path);
+                VpnStatusButton.Content = status == VpnStatus.Connected
+                    ? "VPN: подключён (" + vpn.Name + ")"
+                    : status == VpnStatus.Error ? "VPN: ошибка" : "VPN: выключен";
+            }
+            catch (Exception exception)
+            {
+                VpnStatusButton.Content = "VPN: ошибка";
+                System.Diagnostics.Trace.WriteLine(exception.ToString());
+            }
+        }
+
+        private static Window FindWindow(Type windowType)
+        {
+            foreach (Window window in Application.Current.Windows)
+            {
+                if (windowType.IsInstanceOfType(window))
+                {
+                    return window;
+                }
+            }
+            return null;
         }
 
         private void ToggleMaximize()
