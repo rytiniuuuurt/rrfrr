@@ -9,20 +9,31 @@
       <TextBlock DockPanel.Dock="Top" Text="Hub7 — История буфера" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,4"/>
       <TextBlock DockPanel.Dock="Top" Text="Управление скопированными данными и быстрая вставка"
                  Foreground="{StaticResource Hub7SecondaryTextBrush}" Margin="0,0,0,8"/>
-      <TextBox x:Name="SearchBox" DockPanel.Dock="Top" Tag="Поиск в буфере"
-               TextChanged="SearchChanged"/>
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+        <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="Очистить историю"
+                Style="{StaticResource DangerButtonStyle}"/>
+        <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="Вставить выбранное [Enter]"
+                Style="{StaticResource PrimaryButtonStyle}"/>
+        <TextBox x:Name="SearchBox" Tag="Поиск по истории буфера... (Ctrl+F)"
+                 TextChanged="SearchChanged"/>
+      </DockPanel>
       <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,8,0,0">
         <Border Padding="10,4" Margin="0,0,6,0" CornerRadius="18" Background="{StaticResource Hub7AccentBrush}">
-          <TextBlock Text="Все" FontSize="12"/>
+          <TextBlock Text="Все (128)" FontSize="12"/>
         </Border>
-        <Border Style="{StaticResource ModeChipStyle}" Margin="0,0,6,0"><TextBlock Text="Текст" FontSize="12"/></Border>
-        <Border Style="{StaticResource ModeChipStyle}" Margin="0,0,6,0"><TextBlock Text="Код" FontSize="12"/></Border>
-        <Border Style="{StaticResource ModeChipStyle}"><TextBlock Text="Ссылки" FontSize="12"/></Border>
+        <Border Style="{StaticResource ModeChipStyle}" Margin="0,0,6,0"><TextBlock Text="Текст (84)" FontSize="12"/></Border>
+        <Border Style="{StaticResource ModeChipStyle}" Margin="0,0,6,0"><TextBlock Text="Код (18)" FontSize="12"/></Border>
+        <Border Style="{StaticResource ModeChipStyle}" Margin="0,0,6,0"><TextBlock Text="Ссылки (14)" FontSize="12"/></Border>
+        <Border Style="{StaticResource ModeChipStyle}" Margin="0,0,6,0"><TextBlock Text="Изображения (12)" FontSize="12"/></Border>
+        <Border Style="{StaticResource ModeChipStyle}"><TextBlock Text="Закрепленные (5)" FontSize="12"/></Border>
       </StackPanel>
-      <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
-        <Button Content="× Закрыть" Style="{StaticResource SecondaryButtonStyle}"
-                Click="CloseClick"/>
-      </StackPanel>
+      <Border DockPanel.Dock="Bottom" Margin="0,8,0,0" CornerRadius="12" Background="#CC20242A" Padding="12,6">
+        <DockPanel>
+          <TextBlock Text="Очистка по лимиту (30 дней)" DockPanel.Dock="Right"/>
+          <TextBlock Text="Всего записей: 128 · Закреплено: 5 · Текст: 84 · Код: 18"
+                     Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+        </DockPanel>
+      </Border>
       <ListBox x:Name="EntriesList" Margin="0,12"/>
     </DockPanel>
   </Border>
