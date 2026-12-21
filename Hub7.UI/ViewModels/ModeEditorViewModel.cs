@@ -14,7 +14,10 @@ namespace Hub7.UI.ViewModels
         public ModeEditorViewModel(Hub7Config config)
         {
             this.config = config ?? new Hub7Config();
-            Modes = new ObservableCollection<Mode>(this.config.Modes ?? new System.Collections.Generic.List<Mode>());
+            Modes = new ObservableCollection<Mode>(
+                this.config.Modes != null
+                    ? this.config.Modes
+                    : new System.Collections.Generic.List<Mode>());
             if (Modes.Count > 0)
             {
                 SelectedMode = Modes[0];
