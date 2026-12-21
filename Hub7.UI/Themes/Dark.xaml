@@ -34,11 +34,11 @@
   <SolidColorBrush x:Key="Hub7GlassBorderBrush" Color="#33FFFFFF"/>
   <SolidColorBrush x:Key="Hub7GlassHoverBorderBrush" Color="#55FFFFFF"/>
   <SolidColorBrush x:Key="Hub7GlassHoverPanelBrush" Color="#E0333A44"/>
-  <SolidColorBrush x:Key="Hub7GlassPanelBrush" Color="#E6252A31"/>
+  <SolidColorBrush x:Key="Hub7GlassPanelBrush" Color="#CC252A31"/>
   <SolidColorBrush x:Key="Hub7ElevatedGlassBrush" Color="#CC2C323B"/>
   <LinearGradientBrush x:Key="Hub7GlassHighlightBrush" StartPoint="0,0" EndPoint="0,1">
-    <GradientStop Color="#55FFFFFF" Offset="0"/>
-    <GradientStop Color="#18FFFFFF" Offset="0.28"/>
+    <GradientStop Color="#22FFFFFF" Offset="0"/>
+    <GradientStop Color="#11FFFFFF" Offset="0.28"/>
     <GradientStop Color="#00FFFFFF" Offset="1"/>
   </LinearGradientBrush>
   <LinearGradientBrush x:Key="Hub7CardHighlightBrush" StartPoint="0,0" EndPoint="0,1">
@@ -95,7 +95,7 @@
     <GradientStop Color="#CC007ACC" Offset="0.35"/>
     <GradientStop Color="#CC005A9E" Offset="1"/>
   </LinearGradientBrush>
-  <DropShadowEffect x:Key="Hub7GlassShadow" BlurRadius="22" ShadowDepth="5" Opacity="0.48" Color="#000000"/>
+  <DropShadowEffect x:Key="Hub7GlassShadow" BlurRadius="16" ShadowDepth="3" Opacity="0.35" Color="#000000"/>
 
   <!-- Design tokens -->
   <CornerRadius x:Key="Hub7ButtonCornerRadius">10</CornerRadius>
@@ -417,7 +417,7 @@
 
   <Style x:Key="GlassCardStyle" TargetType="Border">
     <Setter Property="Background" Value="{StaticResource Hub7GlassPanelBrush}"/>
-    <Setter Property="BorderBrush" Value="#66FFFFFF"/>
+    <Setter Property="BorderBrush" Value="{StaticResource Hub7GlassBorderBrush}"/>
     <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="CornerRadius" Value="14"/>
     <Setter Property="Effect" Value="{StaticResource Hub7GlassShadow}"/>
