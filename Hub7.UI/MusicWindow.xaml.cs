@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
+using Hub7.Core.Services;
 using Microsoft.Win32;
 
 namespace Hub7.UI
@@ -16,6 +18,7 @@ namespace Hub7.UI
         private readonly List<string> tracks = new List<string>();
         private readonly DispatcherTimer timer = new DispatcherTimer();
         private readonly Random random = new Random();
+        private readonly MusicLibraryService libraryService = new MusicLibraryService();
         private bool isPlaying;
         private bool shuffle;
         private int repeatMode;
@@ -77,6 +80,38 @@ namespace Hub7.UI
         {
             TracksList.ItemsSource = null;
             TracksList.ItemsSource = tracks.Select(Path.GetFileNameWithoutExtension).ToArray();
+        }
+
+        private void MusicSearchChanged(object sender, TextChangedEventArgs e)
+        {
+            string query = MusicSearchBox.Text ?? string.Empty;
+            TracksList.ItemsSource = tracks
+                .Select(track => new
+                {
+                    Path = track,
+                    Name = Path.GetFileNameWithoutExtension(track)
+                })
+                .Where(track => string.IsNullOrEmpty(query) ||
+                                track.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0)
+                .Select(track => track.Name)
+                .ToArray();
+        }
+
+        private void RemoveClick(object sender, RoutedEventArgs e)
+        {
+            int index = TracksList.SelectedIndex;
+            if (index < 0 || index >= tracks.Count)
+            {
+                return;
+            }
+            player.Stop();
+            tracks.RemoveAt(index);
+            RefreshTracks();
+        }
+
+        private void OpenFolderClick(object sender, RoutedEventArgs e)
+        {
+            Process.Start("explorer.exe", "\"" + libraryService.MusicDirectory + "\"");
         }
 
         private void TrackSelected(object sender, SelectionChangedEventArgs e)

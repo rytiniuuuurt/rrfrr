@@ -15,7 +15,11 @@
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
           <Button Content="Добавить файлы" Style="{StaticResource PrimaryButtonStyle}" Click="AddFilesClick"/>
           <Button Content="Очистить" Margin="8,0,0,0" Style="{StaticResource SecondaryButtonStyle}" Click="ClearClick"/>
+          <Button Content="Удалить" Margin="8,0,0,0" Style="{StaticResource DangerButtonStyle}" Click="RemoveClick"/>
+          <Button Content="Открыть папку" Margin="8,0,0,0" Style="{StaticResource SecondaryButtonStyle}" Click="OpenFolderClick"/>
         </StackPanel>
+        <TextBox x:Name="MusicSearchBox" DockPanel.Dock="Top" Margin="0,8,0,0"
+                 TextChanged="MusicSearchChanged"/>
         <TextBlock DockPanel.Dock="Bottom" Margin="0,8"
                    Foreground="{StaticResource Hub7SecondaryTextBrush}"
                    Text="Перетащите MP3/WAV/M4A сюда"/>
