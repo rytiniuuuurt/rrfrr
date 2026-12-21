@@ -6,14 +6,13 @@
   <Border Margin="10" CornerRadius="16" Style="{StaticResource GlassCardStyle}">
     <DockPanel>
       <Border DockPanel.Dock="Top" CornerRadius="16,16,0,0" Background="#CC20242A" Padding="16,10">
-        <Grid>
-          <StackPanel Margin="0,0,48,0">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Width="46" Height="46" Content="×" Style="{StaticResource DangerButtonStyle}" Click="CloseClick"/>
+          <StackPanel>
             <TextBlock Text="Hub7 — VPN-клиент (WireGuard / OpenVPN)" FontSize="20" FontWeight="SemiBold"/>
             <TextBlock Text="Управление защищёнными туннелями и конфигурациями" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
           </StackPanel>
-          <Button Width="46" Height="46" HorizontalAlignment="Right" VerticalAlignment="Top"
-                  Content="×" Style="{StaticResource DangerButtonStyle}" Click="CloseClick"/>
-        </Grid>
+        </DockPanel>
       </Border>
       <Border DockPanel.Dock="Bottom" Margin="12,6,12,12" CornerRadius="12" Background="#CC20242A" Padding="12,6">
         <TextBlock x:Name="StatusText" Text="VPN статус: готов · Скорость: 0 Mbps · Пинг: — · Автоподключение при запуске: Вкл"/>
@@ -23,25 +22,30 @@
         <Border Grid.Column="0" Margin="0,0,6,0" Style="{StaticResource GlassCardStyle}">
           <DockPanel Margin="12">
             <TextBlock DockPanel.Dock="Top" Text="Конфигурации VPN" FontSize="16" FontWeight="SemiBold"/>
-            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,10">
+            <WrapPanel DockPanel.Dock="Top" Margin="0,10">
               <Button Content="+ Добавить" Style="{StaticResource PrimaryButtonStyle}"/>
               <Button Content="Редактировать" Margin="8,0,0,0" Style="{StaticResource SecondaryButtonStyle}"/>
               <Button Content="Удалить" Margin="8,0,0,0" Style="{StaticResource DangerButtonStyle}"/>
               <Button Content="Статус" Margin="8,0,0,0" Style="{StaticResource SecondaryButtonStyle}" Click="StatusClick"/>
-            </StackPanel>
+            </WrapPanel>
             <Border DockPanel.Dock="Bottom" CornerRadius="12" Background="#CC20242A" Padding="10">
-              <TextBlock Text="Текущий IP: — · Пинг: — · Трафик: Вх: — / Исх: —" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+              <TextBlock Text="Текущий IP: 185.220.101.4 · Пинг: 24 ms · Трафик: Вх: 452 MB / Исх: 84 MB" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
             </Border>
             <ListBox x:Name="VpnConfigsList" Margin="0,4">
               <ListBoxItem>
-                <DockPanel Margin="4">
-                  <Button DockPanel.Dock="Right" Content="Подключить" Style="{StaticResource PrimaryButtonStyle}"/>
-                  <StackPanel>
-                    <TextBlock Text="Gaming Proxy · WireGuard" FontWeight="SemiBold"/>
-                    <TextBlock Text="185.220.101.4:51820" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
-                    <TextBlock Text="Готов к подключению" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
-                  </StackPanel>
-                </DockPanel>
+                <Border Padding="10" CornerRadius="12" BorderBrush="#33FFFFFF" BorderThickness="1" Background="#CC252A31">
+                  <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="Подключить" Style="{StaticResource PrimaryButtonStyle}"/>
+                    <Border DockPanel.Dock="Left" Width="40" Height="40" CornerRadius="12" Background="#CC007ACC" Margin="0,0,10,0">
+                      <TextBlock Text="⬡" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel>
+                      <TextBlock Text="Gaming Proxy · WireGuard" FontWeight="SemiBold"/>
+                      <TextBlock Text="185.220.101.4:51820" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+                      <TextBlock Text="Готов к подключению" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+                    </StackPanel>
+                  </DockPanel>
+                </Border>
               </ListBoxItem>
             </ListBox>
           </DockPanel>
@@ -52,15 +56,14 @@
             <TextBlock DockPanel.Dock="Top" Margin="0,10,0,4" Text="Название профиля"/>
             <TextBox DockPanel.Dock="Top" Text="Amsterdam NL · WireGuard"/>
             <TextBlock DockPanel.Dock="Top" Margin="0,10,0,4" Text="Файл конфигурации (.conf)"/>
-            <TextBox AcceptsReturn="True" VerticalScrollBarVisibility="Auto" TextWrapping="NoWrap"
-                     Height="220" FontFamily="Consolas"
+            <TextBox AcceptsReturn="True" VerticalScrollBarVisibility="Auto" TextWrapping="NoWrap" Height="220" FontFamily="Consolas"
                      Text="[Interface]&#x0a;PrivateKey = ••••••••&#x0a;Address = 10.0.0.2/24&#x0a;&#x0a;[Peer]&#x0a;PublicKey = ...&#x0a;Endpoint = ams.example:51820"/>
-            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,8">
+            <WrapPanel DockPanel.Dock="Top" Margin="0,8">
               <Button Content="Выбрать файл .conf / .ovpn" Style="{StaticResource SecondaryButtonStyle}"/>
-            </StackPanel>
-            <Border Margin="0,8" CornerRadius="10" Background="#CC16453A" BorderBrush="#4EC9B0" BorderThickness="1" Padding="10">
-              <TextBlock Text="Конфигурация валидна" Foreground="#4EC9B0"/>
-            </Border>
+              <Border Margin="8,0,0,0" CornerRadius="10" Background="#CC16453A" BorderBrush="#4EC9B0" BorderThickness="1" Padding="10">
+                <TextBlock Text="Конфигурация валидна: WireGuard v1.0.2" Foreground="#4EC9B0"/>
+              </Border>
+            </WrapPanel>
             <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
               <Button Content="Сохранить конфигурацию" Style="{StaticResource PrimaryButtonStyle}"/>
               <Button Content="Отмена" Margin="8,0,0,0" Style="{StaticResource SecondaryButtonStyle}" Click="CloseClick"/>

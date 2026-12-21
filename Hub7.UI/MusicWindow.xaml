@@ -3,16 +3,13 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Музыка" Width="1280" Height="720" AllowDrop="True"
         WindowStartupLocation="CenterScreen" WindowStyle="None" Opacity="0"
-        Style="{StaticResource Hub7WindowStyle}"
-        DragOver="MusicDragOver" Drop="MusicDrop">
+        Style="{StaticResource Hub7WindowStyle}" DragOver="MusicDragOver" Drop="MusicDrop">
   <Border Margin="10" CornerRadius="16" Style="{StaticResource GlassCardStyle}">
     <Grid>
-      <Grid.RowDefinitions>
-        <RowDefinition Height="56"/><RowDefinition Height="*"/><RowDefinition Height="58"/>
-      </Grid.RowDefinitions>
+      <Grid.RowDefinitions><RowDefinition Height="56"/><RowDefinition Height="*"/><RowDefinition Height="58"/></Grid.RowDefinitions>
       <Border Grid.Row="0" CornerRadius="16,16,0,0" Background="#CC20242A" BorderBrush="#33FFFFFF" BorderThickness="0,0,0,1">
         <Grid>
-          <StackPanel Margin="16,6,48,4" HorizontalAlignment="Left">
+          <StackPanel Margin="16,6,48,4">
             <TextBlock Text="Hub7 — Музыкальный плеер" FontSize="16" FontWeight="SemiBold"/>
             <TextBlock Text="Локальная библиотека и воспроизведение" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
           </StackPanel>
@@ -27,30 +24,36 @@
         <Grid.ColumnDefinitions><ColumnDefinition Width="1.35*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
         <Border Grid.Column="0" Margin="0,0,7,0" Style="{StaticResource GlassCardStyle}">
           <DockPanel Margin="14">
-            <TextBlock DockPanel.Dock="Top" Text="БИБЛИОТЕКА ТРЕКОВ" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource Hub7SecondaryTextBrush}" Margin="0,0,0,10"/>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+              <TextBlock Text="БИБЛИОТЕКА ТРЕКОВ" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+              <Border DockPanel.Dock="Right" Padding="8,3" CornerRadius="10" Background="#CC007ACC">
+                <TextBlock Text="42 трека" FontSize="11"/>
+              </Border>
+            </DockPanel>
             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
               <Button Style="{StaticResource PrimaryButtonStyle}" Click="AddFilesClick"><StackPanel Orientation="Horizontal"><Path Width="14" Height="14" Margin="0,0,6,0" Data="{StaticResource Hub7IconAdd}" Stroke="White" StrokeThickness="1.5"/><TextBlock Text="Добавить файлы"/></StackPanel></Button>
-              <Button Margin="8,0,0,0" Style="{StaticResource DangerButtonStyle}" Click="RemoveClick"><StackPanel Orientation="Horizontal"><Path Width="14" Height="14" Margin="0,0,6,0" Data="{StaticResource Hub7IconDelete}" Stroke="White" StrokeThickness="1.3"/><TextBlock Text="Удалить"/></StackPanel></Button>
-              <Button Margin="8,0,0,0" Style="{StaticResource DangerButtonStyle}" Click="ClearClick"><StackPanel Orientation="Horizontal"><TextBlock Text="⌫" Margin="0,0,6,0"/><TextBlock Text="Очистить"/></StackPanel></Button>
-              <Button Margin="8,0,0,0" Style="{StaticResource SecondaryButtonStyle}" Click="OpenFolderClick"><StackPanel Orientation="Horizontal"><Path Width="14" Height="14" Margin="0,0,6,0" Data="{StaticResource Hub7IconFolder}" Stroke="{StaticResource Hub7TextBrush}" StrokeThickness="1.2"/><TextBlock Text="Открыть папку"/></StackPanel></Button>
+              <Button Margin="8,0,0,0" Style="{StaticResource DangerButtonStyle}" Click="RemoveClick"><TextBlock Text="Удалить"/></Button>
+              <Button Margin="8,0,0,0" Style="{StaticResource DangerButtonStyle}" Click="ClearClick"><TextBlock Text="Очистить"/></Button>
+              <Button Margin="8,0,0,0" Style="{StaticResource SecondaryButtonStyle}" Click="OpenFolderClick"><StackPanel Orientation="Horizontal"><Path Width="14" Height="14" Margin="0,0,6,0" Data="{StaticResource Hub7IconFolder}" Stroke="{StaticResource Hub7TextBrush}" StrokeThickness="1.2"/><TextBlock Text="Папка музыки"/></StackPanel></Button>
             </StackPanel>
-            <TextBox x:Name="MusicSearchBox" DockPanel.Dock="Top" Tag="⌕ Поиск по библиотеке" Margin="0,0,0,8" TextChanged="MusicSearchChanged"/>
-            <TextBlock x:Name="DragHint" DockPanel.Dock="Top" Margin="0,0,0,6" Foreground="{StaticResource Hub7AccentHoverBrush}" Visibility="Collapsed" Text="Перетаскивание: отпустите мышь для импорта"/>
+            <TextBox x:Name="MusicSearchBox" DockPanel.Dock="Top" Margin="0,0,0,10" Tag="Поиск по названию, артисту..."
+                     TextChanged="MusicSearchChanged"/>
+            <TextBlock x:Name="DragHint" DockPanel.Dock="Top" Margin="0,0,0,6" Foreground="{StaticResource Hub7AccentHoverBrush}" Visibility="Collapsed" Text="Перетащите аудиофайлы сюда"/>
+            <Border DockPanel.Dock="Bottom" Height="54" Margin="0,8,0,0" CornerRadius="10" BorderBrush="#55FFFFFF" BorderThickness="1"
+                    Background="#80252A31">
+              <TextBlock Text="Drag &amp; drop аудиофайлы сюда (.mp3, .wav, .flac)" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+            </Border>
             <Grid>
               <Grid.RowDefinitions><RowDefinition Height="28"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-              <Grid Grid.Row="0" Margin="8,0">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="96"/></Grid.ColumnDefinitions>
-                <TextBlock Text="Название" Foreground="{StaticResource Hub7SecondaryTextBrush}"/><TextBlock Grid.Column="1" Text="Исполнитель" Foreground="{StaticResource Hub7SecondaryTextBrush}"/><TextBlock Grid.Column="2" Text="Длительность" Foreground="{StaticResource Hub7SecondaryTextBrush}" HorizontalAlignment="Right"/>
-              </Grid>
-              <ListBox x:Name="TracksList" Grid.Row="1" Background="#B91B1E23" BorderBrush="#343A40" SelectionChanged="TrackSelected">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="96"/></Grid.ColumnDefinitions>
+              <TextBlock Text="Название" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+              <TextBlock Grid.Column="1" Text="Исполнитель" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+              <TextBlock Grid.Column="2" Text="Длительность" Foreground="{StaticResource Hub7SecondaryTextBrush}" HorizontalAlignment="Right"/>
+              <ListBox x:Name="TracksList" Grid.Row="1" Grid.ColumnSpan="3" SelectionChanged="TrackSelected">
                 <ListBox.ItemTemplate>
                   <DataTemplate>
-                    <Grid Margin="2">
-                      <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="110"/>
-                        <ColumnDefinition Width="96"/>
-                      </Grid.ColumnDefinitions>
+                    <Grid>
+                      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="96"/></Grid.ColumnDefinitions>
                       <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis"/>
                       <TextBlock Grid.Column="1" Text="C418" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
                       <TextBlock Grid.Column="2" Text="--:--" FontFamily="Consolas" HorizontalAlignment="Right"/>
@@ -58,62 +61,41 @@
                   </DataTemplate>
                 </ListBox.ItemTemplate>
               </ListBox>
-              <Border x:Name="EmptyLibraryText" Grid.Row="1" CornerRadius="10"
-                      BorderBrush="{StaticResource Hub7GlassBorderBrush}" BorderThickness="1"
-                      Background="#251B1E23">
-                <Grid>
-                  <Rectangle RadiusX="10" RadiusY="10" Stroke="{StaticResource Hub7GlassBorderBrush}"
-                             StrokeThickness="1" StrokeDashArray="3 3" Fill="Transparent" IsHitTestVisible="False"/>
-                  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <TextBlock Text="♫" FontSize="34" HorizontalAlignment="Center" Margin="0,0,0,8"/>
-                    <TextBlock Text="Библиотека пуста. Перетащите аудиофайлы сюда&#x0a;или нажмите «Добавить файлы»"
-                               TextAlignment="Center" TextWrapping="Wrap"
-                               Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
-                  </StackPanel>
-                </Grid>
-              </Border>
             </Grid>
+            <TextBlock x:Name="EmptyLibraryText" Visibility="Collapsed" Text="Библиотека пуста. Перетащите аудиофайлы сюда или нажмите «Добавить файлы»"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
           </DockPanel>
         </Border>
         <Border Grid.Column="1" Margin="7,0,0,0" Style="{StaticResource GlassCardStyle}">
           <DockPanel Margin="18">
-            <TextBlock DockPanel.Dock="Top" Text="СЕЙЧАС ИГРАЕТ" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
-            <Border Width="210" Height="210" Margin="0,12" CornerRadius="14" DockPanel.Dock="Top" Background="#20242A" BorderBrush="#33FFFFFF" BorderThickness="1" Effect="{StaticResource Hub7GlassShadow}">
+            <TextBlock DockPanel.Dock="Top" Text="СЕЙЧАС ИГРАЕТ" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource Hub7SecondaryTextBrush}" Margin="0,0,0,12"/>
+            <Border DockPanel.Dock="Top" Width="180" Height="180" CornerRadius="18" Margin="0,0,0,12"
+                    BorderBrush="#33FFFFFF" BorderThickness="1" Background="#CC252A31">
               <TextBlock Text="♫" FontSize="72" Foreground="#55FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <TextBlock x:Name="TrackTitle" DockPanel.Dock="Top" Text="Нет воспроизведения" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
             <TextBlock DockPanel.Dock="Top" Text="Выберите трек" FontSize="12" HorizontalAlignment="Center" Foreground="{StaticResource Hub7SecondaryTextBrush}" Margin="0,3,0,8"/>
-            <DockPanel DockPanel.Dock="Top" Margin="0,4">
-              <TextBlock x:Name="ProgressText" DockPanel.Dock="Top" Text="00:00 / 00:00" FontFamily="Consolas" HorizontalAlignment="Center" Margin="0,0,0,4"/>
-              <Slider x:Name="PositionSlider" Minimum="0" Maximum="100" ValueChanged="SeekChanged"/>
-            </DockPanel>
-            <StackPanel DockPanel.Dock="Bottom" HorizontalAlignment="Center">
-              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6">
-                <Button Width="48" Height="48" Content="|◀" Style="{StaticResource SecondaryButtonStyle}" Click="PrevClick"/>
-                <Button x:Name="PlayButton" Width="62" Height="62" Margin="10,0" Content="▶" FontSize="22" Style="{StaticResource PrimaryButtonStyle}" Click="PlayPauseClick"/>
-                <Button Width="48" Height="48" Content="▶|" Style="{StaticResource SecondaryButtonStyle}" Click="NextClick"/>
-              </StackPanel>
-              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <Button x:Name="ShuffleButton" Content="⤨ Шаффл" Style="{StaticResource SecondaryButtonStyle}" Click="ShuffleClick"/>
-                <Button x:Name="RepeatButton" Content="↻ Повтор: Нет" Margin="8,0,0,0" Style="{StaticResource SecondaryButtonStyle}" Click="RepeatClick"/>
-              </StackPanel>
-              <DockPanel Margin="0,10,0,0">
-                <TextBlock DockPanel.Dock="Left" Text="🔊" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                <Slider x:Name="VolumeSlider" Minimum="0" Maximum="100" Value="70" ValueChanged="VolumeChanged"/>
-              </DockPanel>
+            <Slider x:Name="PositionSlider" DockPanel.Dock="Top" Minimum="0" Maximum="100" Margin="0,8"/>
+            <TextBlock x:Name="ProgressText" DockPanel.Dock="Top" Text="00:00 / 00:00" FontFamily="Consolas" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4">
+              <Button x:Name="ShuffleButton" Width="42" Height="42" Margin="4" Style="{StaticResource IconButtonStyle}" Content="⇄" Click="ShuffleClick"/>
+              <Button Width="42" Height="42" Margin="4" Style="{StaticResource IconButtonStyle}" Content="|◀" Click="PrevClick"/>
+              <Button x:Name="PlayButton" Width="58" Height="58" Margin="4" Style="{StaticResource PrimaryButtonStyle}" Content="▶" Click="PlayPauseClick"/>
+              <Button Width="42" Height="42" Margin="4" Style="{StaticResource IconButtonStyle}" Content="▶|" Click="NextClick"/>
+              <Button x:Name="RepeatButton" Width="42" Height="42" Margin="4" Style="{StaticResource IconButtonStyle}" Content="↻" Click="RepeatClick"/>
             </StackPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,10">
+              <TextBlock DockPanel.Dock="Left" Text="🔊" Margin="0,0,8,0"/>
+              <TextBlock DockPanel.Dock="Right" Text="75%" Margin="8,0,0,0"/>
+              <Slider x:Name="VolumeSlider" Minimum="0" Maximum="100" Value="75"/>
+            </DockPanel>
           </DockPanel>
         </Border>
       </Grid>
-      <Border Grid.Row="2" Margin="12,0,12,12" CornerRadius="14" Style="{StaticResource GlassCardStyle}">
+      <Border Grid.Row="2" Background="#CC20242A" BorderBrush="#343A40" BorderThickness="0,1,0,0">
         <DockPanel Margin="12,0">
           <TextBlock x:Name="StatusText" DockPanel.Dock="Left" VerticalAlignment="Center" Text="Всего треков: 0 · Сейчас играет: нет · Повтор: Все · Шаффл: Выкл · Очередь: 0"/>
           <TextBlock DockPanel.Dock="Left" Margin="16,0" VerticalAlignment="Center" Foreground="{StaticResource Hub7SecondaryTextBrush}" Text="Поддержка: MP3 · FLAC · WAV · OGG"/>
-          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button Content="↻ Повтор" Style="{StaticResource SecondaryButtonStyle}" Click="RepeatClick"/>
-            <Button Content="⤨ Шаффл" Margin="8,0" Style="{StaticResource SecondaryButtonStyle}" Click="ShuffleClick"/>
-            <Button Content="☷ Очередь" Style="{StaticResource SecondaryButtonStyle}"/>
-          </StackPanel>
         </DockPanel>
       </Border>
     </Grid>
