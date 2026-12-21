@@ -28,10 +28,12 @@ namespace Hub7.UI
         {
             InitializeComponent();
             Loaded += MusicWindowLoaded;
+            player.Volume = 0.70;
             player.MediaEnded += PlayerMediaEnded;
             timer.Interval = TimeSpan.FromMilliseconds(250);
             timer.Tick += TimerTick;
             timer.Start();
+            RefreshTracks();
         }
 
         private void MusicWindowLoaded(object sender, RoutedEventArgs e)
@@ -88,6 +90,7 @@ namespace Hub7.UI
         {
             TracksList.ItemsSource = null;
             TracksList.ItemsSource = tracks.Select(Path.GetFileNameWithoutExtension).ToArray();
+            EmptyLibraryText.Visibility = tracks.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             StatusText.Text = "Треков: " + tracks.Count + " · Сейчас играет: " +
                               (TracksList.SelectedIndex >= 0 && TracksList.SelectedIndex < tracks.Count
                                   ? Path.GetFileNameWithoutExtension(tracks[TracksList.SelectedIndex])
@@ -240,6 +243,11 @@ namespace Hub7.UI
             player.Position = TimeSpan.FromSeconds(PositionSlider.Value);
         }
 
+        private void VolumeChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            player.Volume = VolumeSlider.Value / 100.0;
+        }
+
         private void ShuffleClick(object sender, RoutedEventArgs e)
         {
             shuffle = !shuffle;
@@ -266,11 +274,15 @@ namespace Hub7.UI
             e.Effects = e.Data.GetDataPresent(DataFormats.FileDrop)
                 ? DragDropEffects.Copy
                 : DragDropEffects.None;
+            DragHint.Visibility = e.Effects == DragDropEffects.Copy
+                ? Visibility.Visible
+                : Visibility.Collapsed;
             e.Handled = true;
         }
 
         private void MusicDrop(object sender, DragEventArgs e)
         {
+            DragHint.Visibility = Visibility.Collapsed;
             string[] files = e.Data.GetData(DataFormats.FileDrop) as string[];
             if (files != null)
             {

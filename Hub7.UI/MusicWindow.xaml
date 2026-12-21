@@ -40,15 +40,22 @@
             <Button Content="Очистить" Margin="8,0,0,0" Style="{StaticResource DangerButtonStyle}" Click="ClearClick"/>
             <Button Content="Папка" Margin="8,0,0,0" Style="{StaticResource SecondaryButtonStyle}" Click="OpenFolderClick"/>
           </StackPanel>
-          <TextBox x:Name="MusicSearchBox" DockPanel.Dock="Top" Margin="0,0,0,8"
+          <TextBox x:Name="MusicSearchBox" DockPanel.Dock="Top" Margin="0,0,0,8" Tag="Поиск по библиотеке"
                    TextChanged="MusicSearchChanged"/>
           <TextBlock DockPanel.Dock="Bottom" Margin="0,8"
                      Foreground="{StaticResource Hub7SecondaryTextBrush}"
                      Text="Форматы: MP3, WAV, M4A"/>
+          <TextBlock x:Name="DragHint" DockPanel.Dock="Top" Margin="0,0,0,6"
+                     Foreground="{StaticResource Hub7AccentHoverBrush}" Visibility="Collapsed"
+                     Text="Перетаскивание: отпустите мышь для импорта"/>
           <Border BorderBrush="#343A40" BorderThickness="1" CornerRadius="8">
             <ListBox x:Name="TracksList" Background="Transparent" BorderThickness="0"
                      SelectionChanged="TrackSelected"/>
           </Border>
+          <TextBlock x:Name="EmptyLibraryText" HorizontalAlignment="Center" VerticalAlignment="Center"
+                     TextAlignment="Center" Margin="24" TextWrapping="Wrap"
+                     Foreground="{StaticResource Hub7SecondaryTextBrush}"
+                     Text="Библиотека пуста. Перетащите аудиофайлы сюда или нажмите «Добавить файлы»"/>
         </DockPanel>
       </Border>
       <Border Grid.Column="1" Margin="6,0,0,0" CornerRadius="12"
@@ -72,6 +79,12 @@
               <Button x:Name="RepeatButton" Content="Повтор: Нет" Margin="8,0,0,0"
                       Style="{StaticResource SecondaryButtonStyle}" Click="RepeatClick"/>
             </StackPanel>
+            <DockPanel Margin="8,8,8,0">
+              <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" Text="Громкость" Margin="0,0,8,0"
+                         Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+              <Slider x:Name="VolumeSlider" Minimum="0" Maximum="100" Value="70"
+                      ValueChanged="VolumeChanged"/>
+            </DockPanel>
           </StackPanel>
           <Border Margin="36,16" CornerRadius="12"
                   Background="#20242A" BorderBrush="#33FFFFFF" BorderThickness="1">
