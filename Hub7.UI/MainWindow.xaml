@@ -314,16 +314,20 @@
                           </Style>
                         </TextBlock.Style>
                       </TextBlock>
-                      <TextBlock Text="V" Foreground="#CDD3FF" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold">
-                        <TextBlock.Style>
-                          <Style TargetType="TextBlock">
+                      <Border Width="34" Height="34" CornerRadius="17" Background="#5865F2"
+                              BorderBrush="#AAB1FF" BorderThickness="1"
+                              HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Border.Style>
+                          <Style TargetType="Border">
                             <Setter Property="Visibility" Value="Collapsed"/>
                             <Style.Triggers>
                               <DataTrigger Binding="{Binding Name}" Value="Vesktop"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
                             </Style.Triggers>
                           </Style>
-                        </TextBlock.Style>
-                      </TextBlock>
+                        </Border.Style>
+                        <Path Width="22" Height="17" Data="M4,5 C8,2 14,2 18,5 C21,10 21,14 19,17 C16,15 14,14 12,14 C10,14 8,15 5,17 C3,14 3,10 4,5 Z M7,10 A2,2 0 1 0 7,10.1 M15,10 A2,2 0 1 0 15,10.1"
+                              Fill="#FFFFFF" Stroke="#FFFFFF" StrokeThickness="1"/>
+                      </Border>
                       <TextBlock Text="LC" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="10" FontWeight="Bold">
                         <TextBlock.Style>
                           <Style TargetType="TextBlock">
@@ -348,6 +352,31 @@
                             <Setter Property="Visibility" Value="Collapsed"/>
                             <Style.Triggers>
                               <DataTrigger Binding="{Binding Name}" Value="Браузер"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                              <DataTrigger Binding="{Binding Name}" Value="Chrome"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </Ellipse.Style>
+                      </Ellipse>
+                      <Ellipse Width="18" Height="18" Fill="White" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               IsHitTestVisible="False">
+                        <Ellipse.Style>
+                          <Style TargetType="Ellipse">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                              <DataTrigger Binding="{Binding Name}" Value="Браузер"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                              <DataTrigger Binding="{Binding Name}" Value="Chrome"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </Ellipse.Style>
+                      </Ellipse>
+                      <Ellipse Width="10" Height="10" Fill="#4285F4" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               IsHitTestVisible="False">
+                        <Ellipse.Style>
+                          <Style TargetType="Ellipse">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                              <DataTrigger Binding="{Binding Name}" Value="Браузер"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                              <DataTrigger Binding="{Binding Name}" Value="Chrome"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
                             </Style.Triggers>
                           </Style>
                         </Ellipse.Style>
