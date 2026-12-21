@@ -1,0 +1,26 @@
+<Window x:Class="Hub7.UI.SearchWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Поиск" Width="680" Height="420" Topmost="True"
+        WindowStartupLocation="CenterScreen" WindowStyle="None"
+        Style="{StaticResource Hub7WindowStyle}">
+  <Border Margin="12" Style="{StaticResource GlassCardStyle}">
+    <DockPanel Margin="12">
+      <TextBox x:Name="QueryBox" DockPanel.Dock="Top" TextChanged="QueryChanged"
+               FontSize="18" Padding="12,8"/>
+      <TextBlock DockPanel.Dock="Bottom" Margin="0,8"
+                 Foreground="{StaticResource Hub7SecondaryTextBrush}"
+                 Text="Enter — выполнить · Esc — закрыть"/>
+      <ListBox x:Name="ResultsList" Margin="0,12,0,0" KeyDown="ResultsKeyDown">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <StackPanel>
+              <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+              <TextBlock Text="{Binding Subtitle}" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+  </Border>
+</Window>
