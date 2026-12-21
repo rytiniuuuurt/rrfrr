@@ -216,6 +216,9 @@ namespace Hub7.UI
                 NowPlayingTime.Text = "00:00 / 00:00";
                 StatusMusicText.Text = "♫ Музыка: стоп";
                 NowPlayingPosition.IsEnabled = false;
+                NowPlayingPrevButton.IsEnabled = false;
+                NowPlayingPlayButton.IsEnabled = false;
+                NowPlayingNextButton.IsEnabled = false;
                 return;
             }
 
@@ -227,6 +230,10 @@ namespace Hub7.UI
             NowPlayingPosition.Maximum = Math.Max(1, musicWindow.DurationSeconds);
             NowPlayingPosition.Value = Math.Min(NowPlayingPosition.Maximum, musicWindow.PositionSeconds);
             NowPlayingPlayButton.Content = musicWindow.IsPlaying ? "Ⅱ" : "▶";
+            bool hasTrack = musicWindow.DurationSeconds > 0;
+            NowPlayingPrevButton.IsEnabled = hasTrack;
+            NowPlayingPlayButton.IsEnabled = hasTrack;
+            NowPlayingNextButton.IsEnabled = hasTrack;
             StatusMusicText.Text = musicWindow.IsPlaying ? "♫ Музыка: играет" : "♫ Музыка: пауза";
         }
 
