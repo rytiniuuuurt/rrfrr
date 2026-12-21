@@ -22,6 +22,11 @@ namespace Hub7.UI
         {
             Interval = TimeSpan.FromMilliseconds(500)
         };
+        private readonly DispatcherTimer edgeTimer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(16)
+        };
+        private double edgePhase;
 
         public MainWindow()
         {
@@ -31,6 +36,8 @@ namespace Hub7.UI
             Loaded += MainWindowLoaded;
             nowPlayingTimer.Tick += NowPlayingTick;
             nowPlayingTimer.Start();
+            edgeTimer.Tick += EdgeLightTick;
+            edgeTimer.Start();
         }
 
         private void AutostartChanged(object sender, RoutedEventArgs e)
@@ -58,13 +65,58 @@ namespace Hub7.UI
 
         private void MainWindowLoaded(object sender, RoutedEventArgs e)
         {
-            ThicknessAnimation ambientAnimation = new ThicknessAnimation(
-                new Thickness(-120, -120, 0, 0),
-                new Thickness(-40, 30, 0, 0),
-                new Duration(TimeSpan.FromSeconds(20)));
-            ambientAnimation.AutoReverse = true;
-            ambientAnimation.RepeatBehavior = RepeatBehavior.Forever;
-            AmbientOne.BeginAnimation(MarginProperty, ambientAnimation);
+            UpdateEdgeLight();
+        }
+
+        private void EdgeLightTick(object sender, EventArgs e)
+        {
+            edgePhase += 5.5;
+            UpdateEdgeLight();
+        }
+
+        private void UpdateEdgeLight()
+        {
+            Canvas canvas = EdgeLight != null ? EdgeLight.Parent as Canvas : null;
+            Grid host = canvas != null ? canvas.Parent as Grid : null;
+            if (host == null)
+            {
+                return;
+            }
+
+            double width = host.ActualWidth;
+            double height = host.ActualHeight;
+            if (width <= 0 || height <= 0)
+            {
+                return;
+            }
+
+            double perimeter = 2 * (width + height);
+            double position = edgePhase % perimeter;
+            double x;
+            double y;
+            if (position < width)
+            {
+                x = position;
+                y = -65;
+            }
+            else if (position < width + height)
+            {
+                x = width - 65;
+                y = position - width;
+            }
+            else if (position < width * 2 + height)
+            {
+                x = width - (position - (width + height));
+                y = height - 65;
+            }
+            else
+            {
+                x = -65;
+                y = height - (position - (width * 2 + height));
+            }
+
+            Canvas.SetLeft(EdgeLight, x);
+            Canvas.SetTop(EdgeLight, y);
         }
 
         private void NowPlayingTick(object sender, EventArgs e)

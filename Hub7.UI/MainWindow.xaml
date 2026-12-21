@@ -4,9 +4,10 @@
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         Title="Hub7" Width="1280" Height="720" MinWidth="960" MinHeight="620"
         WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
+        AllowsTransparency="True" Background="#660F1218"
         Style="{StaticResource Hub7WindowStyle}">
   <shell:WindowChrome.WindowChrome>
-    <shell:WindowChrome CaptionHeight="72" CornerRadius="0" GlassFrameThickness="0"
+    <shell:WindowChrome CaptionHeight="112" CornerRadius="16" GlassFrameThickness="0"
                         ResizeBorderThickness="6" UseAeroCaptionButtons="False"/>
   </shell:WindowChrome.WindowChrome>
   <Window.Resources>
@@ -16,61 +17,54 @@
       <Setter Property="Height" Value="150"/>
     </Style>
   </Window.Resources>
-  <Grid>
+  <Grid Background="#660F1218">
     <Grid.RowDefinitions>
-      <RowDefinition Height="72"/>
+      <RowDefinition Height="112"/>
       <RowDefinition Height="*"/>
       <RowDefinition Height="30"/>
     </Grid.RowDefinitions>
-    <Border Grid.Row="0" Background="#E61B1E23" BorderBrush="#33FFFFFF" BorderThickness="0,0,0,1"
-            MouseLeftButtonDown="TitleBarMouseLeftButtonDown">
-      <DockPanel>
-        <Border Width="40" Height="40" Margin="14,0,10,0" CornerRadius="12"
-                Background="{StaticResource Hub7AccentBrush}" DockPanel.Dock="Left">
-          <UniformGrid Rows="2" Columns="2" Margin="9">
-            <Border Margin="1" Background="White" CornerRadius="1"/>
-            <Border Margin="1" Background="White" CornerRadius="1"/>
-            <Border Margin="1" Background="White" CornerRadius="1"/>
-            <Border Margin="1" Background="#CCFFFFFF" CornerRadius="1"/>
-          </UniformGrid>
-        </Border>
-        <StackPanel VerticalAlignment="Center" DockPanel.Dock="Left">
-          <TextBlock Text="Hub7" FontSize="18" FontWeight="SemiBold"/>
-          <TextBlock Text="Центр приложений и режимов" FontSize="11"
-                     Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
-        </StackPanel>
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
-                    shell:WindowChrome.IsHitTestVisibleInChrome="True">
-          <Border Padding="10,5" Margin="8,10" CornerRadius="18"
-                  Background="{StaticResource Hub7SecondaryGlassBrush}" BorderBrush="#33FFFFFF" BorderThickness="1">
-            <CheckBox x:Name="AutostartCheckBox" Content="Запускать с Windows"
-                      Checked="AutostartChanged" Unchecked="AutostartChanged"/>
+    <Border Grid.Row="0" Background="#9A252A31" BorderBrush="#55FFFFFF" BorderThickness="1"
+            CornerRadius="0,0,16,16" MouseLeftButtonDown="TitleBarMouseLeftButtonDown">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="72"/>
+          <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0">
+          <Border Width="40" Height="40" Margin="14,0,10,0" CornerRadius="12"
+                  Background="{StaticResource Hub7AccentBrush}" DockPanel.Dock="Left">
+            <UniformGrid Rows="2" Columns="2" Margin="9">
+              <Border Margin="1" Background="White" CornerRadius="1"/>
+              <Border Margin="1" Background="White" CornerRadius="1"/>
+              <Border Margin="1" Background="White" CornerRadius="1"/>
+              <Border Margin="1" Background="#CCFFFFFF" CornerRadius="1"/>
+            </UniformGrid>
           </Border>
-          <Button Width="46" Height="38" Content="—" ToolTip="Свернуть"
-                  Style="{StaticResource GhostButtonStyle}" Click="MinimizeClick"/>
-          <Button Width="46" Height="38" Content="□" ToolTip="Развернуть"
-                  Style="{StaticResource GhostButtonStyle}" Click="MaximizeClick"/>
-          <Button Width="46" Height="38" Content="×" ToolTip="Закрыть"
-                  Style="{StaticResource DangerButtonStyle}" Click="CloseClick"/>
-        </StackPanel>
-      </DockPanel>
-    </Border>
-    <Grid Grid.Row="1" ClipToBounds="True">
-      <Rectangle>
-        <Rectangle.Fill>
-          <RadialGradientBrush GradientOrigin="0.12,0.05" RadiusX="1.1" RadiusY="1.1">
-            <GradientStop Color="#384B72" Offset="0"/>
-            <GradientStop Color="#1B2638" Offset="0.48"/>
-            <GradientStop Color="#11151D" Offset="1"/>
-          </RadialGradientBrush>
-        </Rectangle.Fill>
-      </Rectangle>
-      <Ellipse x:Name="AmbientOne" Width="420" Height="420" Opacity="0.08" Fill="#48D6D2"
-               HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-260,-120,0"/>
-      <DockPanel Margin="18,10">
-        <Border DockPanel.Dock="Top" CornerRadius="14" Padding="8,6" Margin="8,0,8,10"
-                Background="#CC252A31" BorderBrush="#33FFFFFF" BorderThickness="1"
-                shell:WindowChrome.IsHitTestVisibleInChrome="True">
+          <StackPanel VerticalAlignment="Center" DockPanel.Dock="Left">
+            <TextBlock Text="Hub7" FontSize="18" FontWeight="SemiBold"/>
+            <TextBlock Text="Центр приложений и режимов" FontSize="11"
+                       Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
+          </StackPanel>
+          <StackPanel Orientation="Vertical" HorizontalAlignment="Right" Margin="0,4,8,0"
+                      shell:WindowChrome.IsHitTestVisibleInChrome="True">
+            <Border CornerRadius="12" Padding="2" Background="#66252A31"
+                    BorderBrush="#55FFFFFF" BorderThickness="1">
+              <StackPanel Orientation="Horizontal">
+                <Button Width="46" Height="34" Content="—" ToolTip="Свернуть"
+                        Style="{StaticResource GhostButtonStyle}" Click="MinimizeClick"/>
+                <Button Width="46" Height="34" Content="□" ToolTip="Развернуть"
+                        Style="{StaticResource GhostButtonStyle}" Click="MaximizeClick"/>
+                <Button Width="46" Height="34" Content="×" ToolTip="Закрыть"
+                        Style="{StaticResource DangerButtonStyle}" Click="CloseClick"/>
+              </StackPanel>
+            </Border>
+            <CheckBox x:Name="AutostartCheckBox" Margin="0,2,4,0"
+                      HorizontalAlignment="Right" Content="Запускать с Windows"
+                      Checked="AutostartChanged" Unchecked="AutostartChanged"/>
+          </StackPanel>
+        </DockPanel>
+        <Border Grid.Row="1" Margin="8,2,8,4" CornerRadius="12" Background="#66252A31"
+                BorderBrush="#55FFFFFF" BorderThickness="1">
           <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
               <Button Margin="3" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding RefreshCommand}">
@@ -95,6 +89,26 @@
             </StackPanel>
           </ScrollViewer>
         </Border>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="1" ClipToBounds="True">
+      <Rectangle>
+        <Rectangle.Fill>
+          <RadialGradientBrush GradientOrigin="0.12,0.05" RadiusX="1.1" RadiusY="1.1">
+            <GradientStop Color="#78384B72" Offset="0"/>
+            <GradientStop Color="#781B2638" Offset="0.48"/>
+            <GradientStop Color="#7811151D" Offset="1"/>
+          </RadialGradientBrush>
+        </Rectangle.Fill>
+      </Rectangle>
+      <Canvas IsHitTestVisible="False">
+        <Ellipse x:Name="EdgeLight" Width="130" Height="130" Opacity="0.58" Fill="#55B9FFFF">
+          <Ellipse.Effect>
+            <BlurEffect Radius="34"/>
+          </Ellipse.Effect>
+        </Ellipse>
+      </Canvas>
+      <DockPanel Margin="18,10">
         <TextBlock DockPanel.Dock="Top" Margin="8,2,8,4" Text="РЕЖИМЫ"
                    FontSize="12" Foreground="{StaticResource Hub7SecondaryTextBrush}"/>
         <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding Modes}" Margin="8,0,8,10">
@@ -109,8 +123,9 @@
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <Border DockPanel.Dock="Bottom" Height="94" Margin="8,6,8,0" CornerRadius="14"
-                Style="{StaticResource GlassCardStyle}" Padding="12">
+        <Border DockPanel.Dock="Bottom" Height="94" Margin="18,12,18,0" CornerRadius="16"
+                Background="#55252A31" BorderBrush="#77FFFFFF" BorderThickness="1" Padding="12"
+                Effect="{StaticResource Hub7GlassShadow}">
           <DockPanel>
             <Border Width="58" Height="58" CornerRadius="12" Background="#242A35" DockPanel.Dock="Left">
               <TextBlock Text="♫" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -167,9 +182,13 @@
                     <TextBlock Foreground="{StaticResource Hub7SecondaryTextBrush}" Text="{Binding StatusText}"/>
                   </StackPanel>
                   <DockPanel Grid.Row="2" Grid.ColumnSpan="2">
-                    <Button DockPanel.Dock="Right" Width="34" Height="30" Content="⋯" Style="{StaticResource IconButtonStyle}" ToolTip="Настройки"/>
-                    <Button Width="105" Margin="0,0,6,0" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding StartCommand}"><TextBlock Text="▶  Запустить"/></Button>
-                    <Button Width="105" Style="{StaticResource DangerButtonStyle}" Command="{Binding StopCommand}"><TextBlock Text="■  Остановить"/></Button>
+                    <Button DockPanel.Dock="Right" Width="28" Height="30" Content="⋯" Style="{StaticResource IconButtonStyle}" ToolTip="Настройки"/>
+                    <Button Width="78" Margin="0,0,3,0" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding StartCommand}">
+                      <TextBlock Text="▶ Запустить" TextWrapping="NoWrap"/>
+                    </Button>
+                    <Button Width="78" Style="{StaticResource DangerButtonStyle}" Command="{Binding StopCommand}">
+                      <TextBlock Text="■ Стоп"/>
+                    </Button>
                   </DockPanel>
                 </Grid>
               </Border>
