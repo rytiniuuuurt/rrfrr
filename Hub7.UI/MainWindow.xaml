@@ -12,14 +12,22 @@
       <Setter Property="Height" Value="150"/>
     </Style>
   </Window.Resources>
-  <Grid Background="#660F1218">
+  <Grid Background="#AA10141C">
     <Grid.RowDefinitions>
     <RowDefinition Height="124"/>
       <RowDefinition Height="*"/>
       <RowDefinition Height="30"/>
     </Grid.RowDefinitions>
-    <Border Grid.Row="0" Background="#9A252A31" BorderBrush="#55FFFFFF" BorderThickness="1"
-            CornerRadius="0,0,16,16" MouseLeftButtonDown="TitleBarMouseLeftButtonDown">
+    <Border Grid.Row="0" BorderBrush="#77FFFFFF" BorderThickness="1"
+            CornerRadius="0,0,16,16" MouseLeftButtonDown="TitleBarMouseLeftButtonDown"
+            Effect="{StaticResource Hub7GlassShadow}">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+          <GradientStop Color="#CC3A4658" Offset="0"/>
+          <GradientStop Color="#B8242933" Offset="0.38"/>
+          <GradientStop Color="#CC191D25" Offset="1"/>
+        </LinearGradientBrush>
+      </Border.Background>
       <Grid>
         <Grid.RowDefinitions>
           <RowDefinition Height="76"/>
@@ -94,9 +102,9 @@
       <Rectangle>
         <Rectangle.Fill>
           <RadialGradientBrush GradientOrigin="0.12,0.05" RadiusX="1.1" RadiusY="1.1">
-            <GradientStop Color="#78384B72" Offset="0"/>
-            <GradientStop Color="#781B2638" Offset="0.48"/>
-            <GradientStop Color="#7811151D" Offset="1"/>
+            <GradientStop Color="#A0384B72" Offset="0"/>
+            <GradientStop Color="#991B2638" Offset="0.48"/>
+            <GradientStop Color="#9911151D" Offset="1"/>
           </RadialGradientBrush>
         </Rectangle.Fill>
       </Rectangle>
