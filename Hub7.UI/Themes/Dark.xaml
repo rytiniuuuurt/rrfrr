@@ -20,9 +20,14 @@
   <SolidColorBrush x:Key="Hub7GlassHoverBorderBrush" Color="#55FFFFFF"/>
   <SolidColorBrush x:Key="Hub7GlassHoverPanelBrush" Color="#E0333A44"/>
   <SolidColorBrush x:Key="Hub7GlassPanelBrush" Color="#CC252A31"/>
+  <SolidColorBrush x:Key="Hub7ElevatedGlassBrush" Color="#CC2C323B"/>
   <LinearGradientBrush x:Key="Hub7GlassHighlightBrush" StartPoint="0,0" EndPoint="0,1">
     <GradientStop Color="#22FFFFFF" Offset="0"/>
     <GradientStop Color="#00FFFFFF" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Hub7CardHighlightBrush" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#22FFFFFF" Offset="0"/>
+    <GradientStop Color="#00FFFFFF" Offset="0.62"/>
   </LinearGradientBrush>
   <LinearGradientBrush x:Key="Hub7PrimaryGlassBrush" StartPoint="0,0" EndPoint="0,1">
     <GradientStop Color="#33FFFFFF" Offset="0"/>
@@ -86,6 +91,8 @@
   <Thickness x:Key="Hub7Spacing12">12</Thickness>
   <Thickness x:Key="Hub7Spacing16">16</Thickness>
   <Thickness x:Key="Hub7Spacing24">24</Thickness>
+  <FontFamily x:Key="Hub7SegoeUiFontFamily">Segoe UI</FontFamily>
+  <FontFamily x:Key="Hub7ConsolasFontFamily">Consolas</FontFamily>
   <sys:Double x:Key="Hub7Font12">12</sys:Double>
   <sys:Double x:Key="Hub7Font14">14</sys:Double>
   <sys:Double x:Key="Hub7Font16">16</sys:Double>
@@ -98,14 +105,14 @@
 
   <Style TargetType="TextBlock">
     <Setter Property="Foreground" Value="{StaticResource Hub7TextBrush}"/>
-    <Setter Property="FontFamily" Value="Segoe UI"/>
+    <Setter Property="FontFamily" Value="{StaticResource Hub7SegoeUiFontFamily}"/>
     <Setter Property="FontSize" Value="{StaticResource Hub7Font14}"/>
   </Style>
 
   <ControlTemplate x:Key="Hub7TextBoxTemplate" TargetType="TextBox">
     <Border x:Name="RootBorder" Background="{TemplateBinding Background}"
             BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
-            CornerRadius="8">
+            CornerRadius="10">
       <Grid>
         <TextBlock x:Name="Placeholder" Text="{TemplateBinding Tag}"
                    Foreground="{StaticResource Hub7SecondaryTextBrush}" Margin="{TemplateBinding Padding}"
@@ -145,7 +152,7 @@
 
   <ControlTemplate x:Key="Hub7PasswordBoxTemplate" TargetType="PasswordBox">
     <Border x:Name="RootBorder" Background="{TemplateBinding Background}"
-            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
+            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10">
       <Grid>
         <TextBlock x:Name="Placeholder" Text="{TemplateBinding Tag}"
                    Foreground="{StaticResource Hub7SecondaryTextBrush}" Margin="{TemplateBinding Padding}"
