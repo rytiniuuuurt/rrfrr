@@ -456,13 +456,21 @@
         </StackPanel>
       </DockPanel>
     </Grid>
-    <Border Grid.Row="2" Background="#E620242A" BorderBrush="{StaticResource Hub7BorderBrush}" BorderThickness="0,1,0,0">
-      <DockPanel Margin="12,0">
-        <TextBlock VerticalAlignment="Center" FontSize="11" Foreground="{StaticResource Hub7SecondaryTextBrush}"
-                   Text="Hub7 v1.4.2 · Логи: %APPDATA%\Hub7\logs · VPN: Отключен · Музыка: стоп · 0 приложений активны"/>
-        <TextBlock x:Name="StatusMusicText" DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="11"
-                   Foreground="{StaticResource Hub7SecondaryTextBrush}" Text="Hub7 v1.4.2"/>
-      </DockPanel>
+    <Border Grid.Row="2" Height="28" Background="#E61B1E23" BorderBrush="#33FFFFFF" BorderThickness="0,1,0,0">
+      <StackPanel Orientation="Horizontal" Margin="12,0" VerticalAlignment="Center">
+        <TextBlock FontSize="11" Foreground="#9AA3AD" Text="Hub7 v1.4.2 · "/>
+        <Button Padding="0" Style="{StaticResource GhostButtonStyle}" Click="OpenLogsClick">
+          <TextBlock FontSize="11" Foreground="#9AA3AD" Text="Логи: %APPDATA%\Hub7\logs"/>
+        </Button>
+        <TextBlock FontSize="11" Foreground="#9AA3AD" Text=" · "/>
+        <Button x:Name="StatusVpnButton" Padding="0" Style="{StaticResource GhostButtonStyle}" Click="StatusVpnClick">
+          <TextBlock x:Name="StatusVpnText" FontSize="11" Foreground="#9AA3AD" Text="VPN: Отключен"/>
+        </Button>
+        <TextBlock FontSize="11" Foreground="#9AA3AD" Text=" · "/>
+        <TextBlock x:Name="StatusMusicText" FontSize="11" Foreground="#9AA3AD" Text="Музыка: стоп"/>
+        <TextBlock FontSize="11" Foreground="#9AA3AD" Text=" · "/>
+        <TextBlock x:Name="StatusAppsText" FontSize="11" Foreground="#9AA3AD" Text="0 приложений активны"/>
+      </StackPanel>
     </Border>
   </Grid>
   </Border>

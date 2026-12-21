@@ -214,11 +214,12 @@ namespace Hub7.UI
                 NowPlayingTitle.Text = "Нет воспроизведения";
                 NowPlayingArtist.Text = "Откройте плеер";
                 NowPlayingTime.Text = "00:00 / 00:00";
-                StatusMusicText.Text = "♫ Музыка: стоп";
+                StatusMusicText.Text = "Музыка: стоп";
                 NowPlayingPosition.IsEnabled = false;
                 NowPlayingPrevButton.IsEnabled = false;
                 NowPlayingPlayButton.IsEnabled = false;
                 NowPlayingNextButton.IsEnabled = false;
+                UpdateStatusApps();
                 return;
             }
 
@@ -234,7 +235,37 @@ namespace Hub7.UI
             NowPlayingPrevButton.IsEnabled = hasTrack;
             NowPlayingPlayButton.IsEnabled = hasTrack;
             NowPlayingNextButton.IsEnabled = hasTrack;
-            StatusMusicText.Text = musicWindow.IsPlaying ? "♫ Музыка: играет" : "♫ Музыка: пауза";
+            StatusMusicText.Text = musicWindow.IsPlaying
+                ? "Музыка: " + musicWindow.CurrentTrackTitle
+                : "Музыка: пауза";
+            UpdateStatusApps();
+        }
+
+        private void UpdateStatusApps()
+        {
+            MainViewModel viewModel = DataContext as MainViewModel;
+            int count = viewModel == null
+                ? 0
+                : viewModel.Tiles.Count(item => item.IsRunning);
+            StatusAppsText.Text = count == 1
+                ? "1 приложение активно"
+                : count >= 2 && count <= 4
+                    ? count + " приложения активны"
+                    : count + " приложений активны";
+        }
+
+        private void OpenLogsClick(object sender, RoutedEventArgs e)
+        {
+            string directory = System.IO.Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                "Hub7", "logs");
+            System.IO.Directory.CreateDirectory(directory);
+            System.Diagnostics.Process.Start("explorer.exe", "\"" + directory + "\"");
+        }
+
+        private void StatusVpnClick(object sender, RoutedEventArgs e)
+        {
+            VpnToggleClick(this, new RoutedEventArgs());
         }
 
         private static string FormatDuration(double seconds)
